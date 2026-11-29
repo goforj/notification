@@ -46,7 +46,7 @@ CI and Security passed for both reviewed commits. The root was published and che
 
 The initial SNS lookup hit a cached GitHub DNS failure in the public proxy and checksum service. The release stayed in draft until that response expired and normal checksum verification succeeded. All five archives now resolve at v0.1.0, match the reviewed commits, include LICENSE, and carry verified module and go.mod checksums. All four optional modules declare root v0.1.0. No checksum, requirement or tag was bypassed or rewritten to conceal the external failure.
 
-The release was published on 2026-11-10 after both toolchains passed all six public consumers. Each consumer executes Sender, invalid-destination validation and HTTP 408/500 uncertainty checks. README installation commands use @latest, which was separately verified to select v0.1.0 for every runtime module.
+The release was published on 2026-11-10 after both toolchains passed all six public consumers. Each consumer executes Sender, invalid-destination validation and HTTP 408/500 uncertainty checks. README installation commands omit version suffixes. At publication, @latest was separately verified to select v0.1.0 for every runtime module.
 
 ### Public module checksums
 
