@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/logo.png" width="300" alt="notification logo">
+  <img src="docs/assets/logo-megaphone.png" width="300" alt="notification logo">
 </p>
 
 <p align="center">One Go API for chat, email, SMS, push, and on-call alerts.</p>
