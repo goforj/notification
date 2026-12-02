@@ -34,14 +34,6 @@
 
 ## Quick Start
 
-Requires Go 1.24+. Try the complete example without credentials or an external service:
-
-```sh
-git clone --depth 1 https://github.com/goforj/notification.git
-cd notification
-go run ./examples/quickstart
-```
-
 Configure a driver once, then send a title and body. The [complete program](examples/quickstart/main.go) includes the imports:
 
 {{snippet:quickstart}}
