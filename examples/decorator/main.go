@@ -5,14 +5,15 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"sync/atomic"
 
 	"github.com/goforj/notification"
 	"github.com/goforj/notification/notificationfake"
 )
 
-// main keeps application metrics outside transport and notification policy.
-func main() {
+// run keeps application metrics outside transport and notification policy.
+func run() error {
 	// snippet:start
 	driver := notificationfake.New()
 	var attempts atomic.Int64
@@ -28,7 +29,7 @@ func main() {
 		Body:  "Ticket T-42 has a new owner.",
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("attempted sends:", attempts.Load())
 	// attempted sends: 1
@@ -39,4 +40,13 @@ func main() {
 	fmt.Println("attempted sends:", attempts.Load())
 	// attempted sends: 1
 	// snippet:end
+	return nil
+}
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

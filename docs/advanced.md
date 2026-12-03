@@ -30,7 +30,7 @@ driver, err := webhook.New(webhook.Config{
 	AllowPrivate: true,
 })
 if err != nil {
-	panic(err)
+	return err
 }
 defer driver.Close()
 
@@ -80,7 +80,7 @@ notifier, err := notification.NewDispatcher(
 	notification.WithJournal(notification.NewMemoryJournal()),
 )
 if err != nil {
-	panic(err)
+	return err
 }
 
 request := notification.Request{
@@ -93,14 +93,14 @@ request := notification.Request{
 }
 result, err := notifier.Send(context.Background(), request)
 if err != nil {
-	panic(err)
+	return err
 }
 fmt.Println("primary:", result.Deliveries[0].Outcome.Status)
 // primary: failed
 fmt.Println("backup:", result.Deliveries[1].Outcome.Status)
 // backup: accepted
 if _, err := notifier.Send(context.Background(), request); err != nil {
-	panic(err)
+	return err
 }
 fmt.Println("HTTP calls after duplicate:", calls)
 // HTTP calls after duplicate: 2

@@ -9,22 +9,23 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"os"
 
 	"github.com/goforj/notification"
 	"github.com/goforj/notification/driver/webpush"
 )
 
-// main generates disposable subscription and VAPID keys for this local example only.
-func main() {
+// run generates disposable subscription and VAPID keys for this local example only.
+func run() error {
 	service := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusCreated) }))
 	defer service.Close()
 	browserKey, err := ecdh.P256().GenerateKey(rand.Reader)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	signingKey, err := ecdh.P256().GenerateKey(rand.Reader)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	auth := make([]byte, 16)
 	_, _ = rand.Read(auth)
@@ -48,7 +49,7 @@ func main() {
 		},
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	defer driver.Close()
 	err = driver.Send(context.Background(), notification.Message{
@@ -56,9 +57,18 @@ func main() {
 		Body:  "Ticket T-42 has a new owner.",
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("encrypted browser push accepted")
 	// encrypted browser push accepted
 	// snippet:end
+	return nil
+}
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

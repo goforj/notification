@@ -7,14 +7,15 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"sync/atomic"
 
 	"github.com/goforj/notification"
 	"github.com/goforj/notification/driver/whatsapp"
 )
 
-// main keeps template provisioning and customer permissions outside the notification transport.
-func main() {
+// run keeps template provisioning and customer permissions outside the notification transport.
+func run() error {
 	var accepted atomic.Int64
 	service := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		accepted.Add(1)
@@ -33,7 +34,7 @@ func main() {
 		},
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	defer driver.Close()
 	err = driver.SendTemplate(context.Background(), whatsapp.Template{
@@ -44,9 +45,18 @@ func main() {
 		},
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("accepted WhatsApp template:", accepted.Load())
 	// accepted WhatsApp template: 1
 	// snippet:end
+	return nil
+}
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

@@ -9,13 +9,14 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
 
 	"github.com/goforj/notification"
 	"github.com/goforj/notification/driver/slack"
 )
 
-// main uses a local TLS fixture so the example requires no hosted credentials.
-func main() {
+// run uses a local TLS fixture so the example requires no hosted credentials.
+func run() error {
 	provider := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { _, _ = io.WriteString(w, "ok") }))
 	defer provider.Close()
 	roots := x509.NewCertPool()
@@ -38,7 +39,7 @@ func main() {
 		},
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	defer driver.Close()
 
@@ -47,9 +48,18 @@ func main() {
 		Body:  "Ticket T-42 has a new owner.",
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("accepted through custom transport")
 	// accepted through custom transport
 	// snippet:end
+	return nil
+}
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

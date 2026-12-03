@@ -6,13 +6,14 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"os"
 
 	"github.com/goforj/notification"
 	"github.com/goforj/notification/driver/webhook"
 )
 
-// main demonstrates a configured destination without plans or renderers.
-func main() {
+// run demonstrates a configured destination without plans or renderers.
+func run() error {
 	// snippet:start
 	provider := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusAccepted)
@@ -24,7 +25,7 @@ func main() {
 		AllowPrivate: true,
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	defer driver.Close()
 
@@ -34,9 +35,18 @@ func main() {
 		Body:  "Ticket T-42 has a new owner.",
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("message accepted")
 	// message accepted
 	// snippet:end
+	return nil
+}
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

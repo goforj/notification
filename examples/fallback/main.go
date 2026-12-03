@@ -6,13 +6,14 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"os"
 
 	"github.com/goforj/notification"
 	"github.com/goforj/notification/driver/webhook"
 )
 
-// main demonstrates real HTTP fallback and explicit process-local deduplication.
-func main() {
+// run demonstrates real HTTP fallback and explicit process-local deduplication.
+func run() error {
 	// snippet:start
 	calls := 0
 	provider := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -29,7 +30,7 @@ func main() {
 		AllowPrivate: true,
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	defer driver.Close()
 
@@ -79,7 +80,7 @@ func main() {
 		notification.WithJournal(notification.NewMemoryJournal()),
 	)
 	if err != nil {
-		panic(err)
+		return err
 	}
 
 	request := notification.Request{
@@ -92,16 +93,25 @@ func main() {
 	}
 	result, err := notifier.Send(context.Background(), request)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("primary:", result.Deliveries[0].Outcome.Status)
 	// primary: failed
 	fmt.Println("backup:", result.Deliveries[1].Outcome.Status)
 	// backup: accepted
 	if _, err := notifier.Send(context.Background(), request); err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("HTTP calls after duplicate:", calls)
 	// HTTP calls after duplicate: 2
 	// snippet:end
+	return nil
+}
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

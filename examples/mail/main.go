@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"sync/atomic"
 
 	"github.com/goforj/mail"
@@ -16,8 +17,8 @@ import (
 	"github.com/goforj/notification/driver/slack"
 )
 
-// main demonstrates one application-owned Mailer reused for notification composition.
-func main() {
+// run demonstrates one application-owned Mailer reused for notification composition.
+func run() error {
 	var emails, chats atomic.Int64
 	provider := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/email" {
@@ -37,7 +38,7 @@ func main() {
 		HTTPClient: provider.Client(),
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	mailer := mail.New(transport, mail.WithDefaultFrom("sender@example.com", "Helpdesk"))
 	email := notificationmail.New(mailer, "recipient@example.com")
@@ -48,7 +49,7 @@ func main() {
 		},
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	defer chat.Close()
 	sender := notification.Fanout(email, chat)
@@ -57,9 +58,18 @@ func main() {
 		Body:  "Ticket T-42 has a new owner.",
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("accepted email and chat:", emails.Load(), chats.Load())
 	// accepted email and chat: 1 1
 	// snippet:end
+	return nil
+}
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

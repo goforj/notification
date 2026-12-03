@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"sync/atomic"
 
@@ -549,8 +550,8 @@ func configured(baseURL string, connection notification.HTTPConfig) []configured
 	}
 }
 
-// main verifies native acknowledgements without contacting a hosted provider.
-func main() {
+// run verifies native acknowledgements without contacting a hosted provider.
+func run() error {
 	acknowledgements := map[string]string{
 		"dingtalk":   `{"errcode":0}`,
 		"discord":    `{"id":"message42","channel_id":"channel42"}`,
@@ -625,7 +626,7 @@ func main() {
 		HTTP:    connection,
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	defer mobile.Close()
 	room, err := mattermost.New(mattermost.Config{
@@ -633,7 +634,7 @@ func main() {
 		HTTP: connection,
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	defer room.Close()
 	sender := notification.Fanout(mobile, room)
@@ -642,7 +643,7 @@ func main() {
 		Body:  "Ticket T-42 has a new owner.",
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("accepted through push and chat:", accepted.Load())
 	// accepted through push and chat: 2
@@ -651,7 +652,7 @@ func main() {
 	for _, entry := range configured(server.URL, connection) {
 		driver, err := entry.open()
 		if err != nil {
-			panic(entry.name + ": constructor failed")
+			return fmt.Errorf("%s: constructor failed: %w", entry.name, err)
 		}
 		err = driver.Send(context.Background(), notification.Message{
 			Title: "Ticket",
@@ -661,10 +662,19 @@ func main() {
 			_ = closer.Close()
 		}
 		if err != nil {
-			panic(entry.name + ": local native protocol failed")
+			return fmt.Errorf("%s: local native protocol failed: %w", entry.name, err)
 		}
 		verified++
 	}
 	fmt.Println("native provider examples verified:", verified)
 	// native provider examples verified: 43
+	return nil
+}
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

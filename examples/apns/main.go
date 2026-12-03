@@ -9,21 +9,22 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 
 	"github.com/goforj/notification"
 	"github.com/goforj/notification/driver/apns"
 )
 
-// main supplies ephemeral credentials so the runnable example never contacts Apple.
-func main() {
+// run supplies ephemeral credentials so the runnable example never contacts Apple.
+func run() error {
 	service := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Header().Set("Apns-Id", "request-42") }))
 	service.EnableHTTP2 = true
 	service.StartTLS()
 	defer service.Close()
 	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	// snippet:start
 	driver, err := apns.New(apns.Config{
@@ -38,7 +39,7 @@ func main() {
 		},
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	defer driver.Close()
 	err = driver.Send(context.Background(), notification.Message{
@@ -46,9 +47,18 @@ func main() {
 		Body:  "Ticket T-42 has a new owner.",
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("APNs accepted over HTTP/2")
 	// APNs accepted over HTTP/2
 	// snippet:end
+	return nil
+}
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

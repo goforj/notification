@@ -7,14 +7,15 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 
 	"github.com/goforj/notification"
 	"github.com/goforj/notification/driver/pagerduty"
 )
 
-// main uses fake credentials and a local acknowledgement, never a hosted account.
-func main() {
+// run uses fake credentials and a local acknowledgement, never a hosted account.
+func run() error {
 	server := httptest.NewServer(http.HandlerFunc(acknowledge))
 	defer server.Close()
 	driver, err := pagerduty.New(pagerduty.Config{
@@ -25,7 +26,7 @@ func main() {
 		},
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	defer driver.Close()
 	// snippet:start
@@ -39,20 +40,21 @@ func main() {
 		Severity: notification.SeverityCritical,
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("trigger accepted by local fixture")
 	// trigger accepted by local fixture
 
 	if err := driver.Acknowledge(ctx, key); err != nil {
-		panic(err)
+		return err
 	}
 	if err := driver.Resolve(ctx, key); err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("acknowledge and resolve use the same stable key")
 	// acknowledge and resolve use the same stable key
 	// snippet:end
+	return nil
 }
 
 // acknowledge supplies the native fixture response without implying hosted verification.
@@ -70,4 +72,12 @@ func acknowledge(w http.ResponseWriter, r *http.Request) {
 		Status string `json:"status"`
 		Key    string `json:"dedup_key"`
 	}{"success", event.Key})
+}
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

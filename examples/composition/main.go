@@ -5,14 +5,15 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"time"
 
 	"github.com/goforj/notification"
 	"github.com/goforj/notification/notificationfake"
 )
 
-// main demonstrates opt-in routing without planners or background work.
-func main() {
+// run demonstrates opt-in routing without planners or background work.
+func run() error {
 	// snippet:start
 	chat := notificationfake.New()
 	push := notificationfake.New()
@@ -22,7 +23,7 @@ func main() {
 		Body:  "API health check failed.",
 	}
 	if err := sender.Send(context.Background(), message); err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("captured targets:", len(chat.Messages())+len(push.Messages()))
 	// captured targets: 2
@@ -30,7 +31,7 @@ func main() {
 	chat.Respond(notification.ErrPermanent)
 	backup := notification.Fallback(chat, push)
 	if err := backup.Send(context.Background(), message); err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("backup captures:", len(push.Messages()))
 	// backup captures: 2
@@ -55,4 +56,13 @@ func main() {
 		// delivery uncertain: reconcile before retrying
 	}
 	// snippet:end
+	return nil
+}
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }
