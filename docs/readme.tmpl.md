@@ -28,10 +28,6 @@
 </p>
 <!-- goforj:navigation:end -->
 
-## Features
-
-{{features}}
-
 ## Quick Start
 
 Configure a driver once, then send a title and body. The [complete program](examples/quickstart/main.go) includes the imports:
@@ -39,6 +35,8 @@ Configure a driver once, then send a title and body. The [complete program](exam
 {{snippet:quickstart}}
 
 The log driver records a local capture without logging message content. Replace it with a provider driver to use the same `Send` call for real notifications. `Send` is synchronous and performs no retries or background work. Success means the driver handled the message, not that the recipient received it.
+
+If you configure multiple senders with [`notification.Fallback`](#composition), it stops when a provider may already have accepted the message. Trying the next sender could deliver it twice.
 
 For your own application, use the [installation commands](#installation) below.
 
