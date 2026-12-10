@@ -8,8 +8,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/notificationfake"
+	"goforj.dev/notification"
+	"goforj.dev/notification/notificationfake"
 )
 
 // run demonstrates opt-in routing without planners or background work.

@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/internal/provider"
+	"goforj.dev/notification"
+	"goforj.dev/notification/internal/provider"
 )
 
 // Config supplies a trusted webhook URL and HTTP policy.

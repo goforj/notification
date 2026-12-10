@@ -4,8 +4,8 @@ package signl4
 import (
 	"context"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/internal/provider"
+	"goforj.dev/notification"
+	"goforj.dev/notification/internal/provider"
 )
 
 // Config fixes a trusted integration and optional ordinary Send correlation key.

@@ -1,232 +1,232 @@
 {
   "packages": {
-    "github.com/goforj/notification": {
+    "goforj.dev/notification": {
       "covered_statements": 444,
       "total_statements": 444
     },
-    "github.com/goforj/notification/driver/apns": {
+    "goforj.dev/notification/driver/apns": {
       "covered_statements": 72,
       "total_statements": 72
     },
-    "github.com/goforj/notification/driver/apprise": {
+    "goforj.dev/notification/driver/apprise": {
       "covered_statements": 13,
       "total_statements": 13
     },
-    "github.com/goforj/notification/driver/bark": {
+    "goforj.dev/notification/driver/bark": {
       "covered_statements": 18,
       "total_statements": 18
     },
-    "github.com/goforj/notification/driver/betterstack": {
+    "goforj.dev/notification/driver/betterstack": {
       "covered_statements": 51,
       "total_statements": 51
     },
-    "github.com/goforj/notification/driver/clicksend": {
+    "goforj.dev/notification/driver/clicksend": {
       "covered_statements": 34,
       "total_statements": 34
     },
-    "github.com/goforj/notification/driver/dingtalk": {
+    "goforj.dev/notification/driver/dingtalk": {
       "covered_statements": 20,
       "total_statements": 20
     },
-    "github.com/goforj/notification/driver/discord": {
+    "goforj.dev/notification/driver/discord": {
       "covered_statements": 25,
       "total_statements": 25
     },
-    "github.com/goforj/notification/driver/expo": {
+    "goforj.dev/notification/driver/expo": {
       "covered_statements": 31,
       "total_statements": 31
     },
-    "github.com/goforj/notification/driver/fcm": {
+    "goforj.dev/notification/driver/fcm": {
       "covered_statements": 28,
       "total_statements": 28
     },
-    "github.com/goforj/notification/driver/feishu": {
+    "goforj.dev/notification/driver/feishu": {
       "covered_statements": 16,
       "total_statements": 16
     },
-    "github.com/goforj/notification/driver/firehydrant": {
+    "goforj.dev/notification/driver/firehydrant": {
       "covered_statements": 21,
       "total_statements": 21
     },
-    "github.com/goforj/notification/driver/goalert": {
+    "goforj.dev/notification/driver/goalert": {
       "covered_statements": 17,
       "total_statements": 17
     },
-    "github.com/goforj/notification/driver/googlechat": {
+    "goforj.dev/notification/driver/googlechat": {
       "covered_statements": 13,
       "total_statements": 13
     },
-    "github.com/goforj/notification/driver/gotify": {
+    "goforj.dev/notification/driver/gotify": {
       "covered_statements": 26,
       "total_statements": 26
     },
-    "github.com/goforj/notification/driver/homeassistant": {
+    "goforj.dev/notification/driver/homeassistant": {
       "covered_statements": 17,
       "total_statements": 17
     },
-    "github.com/goforj/notification/driver/ifttt": {
+    "goforj.dev/notification/driver/ifttt": {
       "covered_statements": 13,
       "total_statements": 13
     },
-    "github.com/goforj/notification/driver/ilert": {
+    "goforj.dev/notification/driver/ilert": {
       "covered_statements": 18,
       "total_statements": 18
     },
-    "github.com/goforj/notification/driver/incidentio": {
+    "goforj.dev/notification/driver/incidentio": {
       "covered_statements": 24,
       "total_statements": 24
     },
-    "github.com/goforj/notification/driver/join": {
+    "goforj.dev/notification/driver/join": {
       "covered_statements": 21,
       "total_statements": 21
     },
-    "github.com/goforj/notification/driver/jsm": {
+    "goforj.dev/notification/driver/jsm": {
       "covered_statements": 70,
       "total_statements": 70
     },
-    "github.com/goforj/notification/driver/line": {
+    "goforj.dev/notification/driver/line": {
       "covered_statements": 21,
       "total_statements": 21
     },
-    "github.com/goforj/notification/driver/log": {
+    "goforj.dev/notification/driver/log": {
       "covered_statements": 15,
       "total_statements": 15
     },
-    "github.com/goforj/notification/driver/mail": {
+    "goforj.dev/notification/driver/mail": {
       "covered_statements": 41,
       "total_statements": 41
     },
-    "github.com/goforj/notification/driver/matrix": {
+    "goforj.dev/notification/driver/matrix": {
       "covered_statements": 25,
       "total_statements": 25
     },
-    "github.com/goforj/notification/driver/mattermost": {
+    "goforj.dev/notification/driver/mattermost": {
       "covered_statements": 13,
       "total_statements": 13
     },
-    "github.com/goforj/notification/driver/nextcloudtalk": {
+    "goforj.dev/notification/driver/nextcloudtalk": {
       "covered_statements": 21,
       "total_statements": 21
     },
-    "github.com/goforj/notification/driver/ntfy": {
+    "goforj.dev/notification/driver/ntfy": {
       "covered_statements": 34,
       "total_statements": 34
     },
-    "github.com/goforj/notification/driver/onesignal": {
+    "goforj.dev/notification/driver/onesignal": {
       "covered_statements": 31,
       "total_statements": 31
     },
-    "github.com/goforj/notification/driver/opsgenie": {
+    "goforj.dev/notification/driver/opsgenie": {
       "covered_statements": 54,
       "total_statements": 54
     },
-    "github.com/goforj/notification/driver/pagerduty": {
+    "goforj.dev/notification/driver/pagerduty": {
       "covered_statements": 45,
       "total_statements": 45
     },
-    "github.com/goforj/notification/driver/pagertree": {
+    "goforj.dev/notification/driver/pagertree": {
       "covered_statements": 19,
       "total_statements": 19
     },
-    "github.com/goforj/notification/driver/plivo": {
+    "goforj.dev/notification/driver/plivo": {
       "covered_statements": 20,
       "total_statements": 20
     },
-    "github.com/goforj/notification/driver/pushbullet": {
+    "goforj.dev/notification/driver/pushbullet": {
       "covered_statements": 22,
       "total_statements": 22
     },
-    "github.com/goforj/notification/driver/pushover": {
+    "goforj.dev/notification/driver/pushover": {
       "covered_statements": 25,
       "total_statements": 25
     },
-    "github.com/goforj/notification/driver/rocketchat": {
+    "goforj.dev/notification/driver/rocketchat": {
       "covered_statements": 18,
       "total_statements": 18
     },
-    "github.com/goforj/notification/driver/signal": {
+    "goforj.dev/notification/driver/signal": {
       "covered_statements": 22,
       "total_statements": 22
     },
-    "github.com/goforj/notification/driver/signl4": {
+    "goforj.dev/notification/driver/signl4": {
       "covered_statements": 16,
       "total_statements": 16
     },
-    "github.com/goforj/notification/driver/slack": {
+    "goforj.dev/notification/driver/slack": {
       "covered_statements": 10,
       "total_statements": 10
     },
-    "github.com/goforj/notification/driver/sns": {
+    "goforj.dev/notification/driver/sns": {
       "covered_statements": 58,
       "total_statements": 58
     },
-    "github.com/goforj/notification/driver/teams": {
+    "goforj.dev/notification/driver/teams": {
       "covered_statements": 12,
       "total_statements": 12
     },
-    "github.com/goforj/notification/driver/telegram": {
+    "goforj.dev/notification/driver/telegram": {
       "covered_statements": 27,
       "total_statements": 27
     },
-    "github.com/goforj/notification/driver/telnyx": {
+    "goforj.dev/notification/driver/telnyx": {
       "covered_statements": 22,
       "total_statements": 22
     },
-    "github.com/goforj/notification/driver/twilio": {
+    "goforj.dev/notification/driver/twilio": {
       "covered_statements": 34,
       "total_statements": 34
     },
-    "github.com/goforj/notification/driver/vonage": {
+    "goforj.dev/notification/driver/vonage": {
       "covered_statements": 45,
       "total_statements": 45
     },
-    "github.com/goforj/notification/driver/waha": {
+    "goforj.dev/notification/driver/waha": {
       "covered_statements": 12,
       "total_statements": 12
     },
-    "github.com/goforj/notification/driver/webhook": {
+    "goforj.dev/notification/driver/webhook": {
       "covered_statements": 49,
       "total_statements": 49
     },
-    "github.com/goforj/notification/driver/webpush": {
+    "goforj.dev/notification/driver/webpush": {
       "covered_statements": 76,
       "total_statements": 76
     },
-    "github.com/goforj/notification/driver/wecom": {
+    "goforj.dev/notification/driver/wecom": {
       "covered_statements": 10,
       "total_statements": 10
     },
-    "github.com/goforj/notification/driver/whapi": {
+    "goforj.dev/notification/driver/whapi": {
       "covered_statements": 20,
       "total_statements": 20
     },
-    "github.com/goforj/notification/driver/whatsapp": {
+    "goforj.dev/notification/driver/whatsapp": {
       "covered_statements": 57,
       "total_statements": 57
     },
-    "github.com/goforj/notification/driver/zulip": {
+    "goforj.dev/notification/driver/zulip": {
       "covered_statements": 23,
       "total_statements": 23
     },
-    "github.com/goforj/notification/internal/httptransport": {
+    "goforj.dev/notification/internal/httptransport": {
       "covered_statements": 93,
       "total_statements": 93
     },
-    "github.com/goforj/notification/internal/provider": {
+    "goforj.dev/notification/internal/provider": {
       "covered_statements": 149,
       "total_statements": 149
     },
-    "github.com/goforj/notification/notificationfake": {
+    "goforj.dev/notification/notificationfake": {
       "covered_statements": 40,
       "total_statements": 40
     },
-    "github.com/goforj/notification/notificationtest": {
+    "goforj.dev/notification/notificationtest": {
       "covered_statements": 68,
       "total_statements": 68
     }
   },
   "toolchain": "go version go1.27.0 darwin/arm64",
-  "source_fingerprint": "6a0b409f2b11c4b669270c851ddb5734b54490b4208b8ced6f557dc7557141ac",
+  "source_fingerprint": "808cb91b5ae0755f38f180fa3b8933be4441422790bc4e14743aa142e03fd3f9",
   "unit_tests_passed": 388,
   "covered_statements": 2239,
   "total_statements": 2239,

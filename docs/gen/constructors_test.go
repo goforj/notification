@@ -53,7 +53,7 @@ func TestConstructorSourceFailures(t *testing.T) {
 		{"missing source", ""},
 		{"invalid Go", "package"},
 		{"wrong import", "package main\nimport demo \"example.com/unrelated\"\nfunc main(){demo.New()}"},
-		{"missing call", "package main\nimport \"github.com/goforj/notification/driver/demo\"\nfunc main(){other.New()}"},
+		{"missing call", "package main\nimport \"goforj.dev/notification/driver/demo\"\nfunc main(){other.New()}"},
 	} {
 		t.Run(entry.name, func(t *testing.T) {
 			root := t.TempDir()

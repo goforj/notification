@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // TestIncidentValidation rejects unstable or unbounded correlation before transport.

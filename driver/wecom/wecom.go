@@ -3,8 +3,8 @@ package wecom
 
 import (
 	"context"
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/internal/provider"
+	"goforj.dev/notification"
+	"goforj.dev/notification/internal/provider"
 	"net/http"
 )
 

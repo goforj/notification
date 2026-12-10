@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/goforj/notification/docs/gen"
+	"goforj.dev/notification/docs/gen"
 )
 
 // main fails visibly when source, examples or verification evidence have drifted.

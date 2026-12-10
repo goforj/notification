@@ -11,8 +11,8 @@ import (
 	"net/http/httptest"
 	"os"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/slack"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/slack"
 )
 
 // run uses a local TLS fixture so the example requires no hosted credentials.

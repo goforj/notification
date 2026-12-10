@@ -11,8 +11,8 @@ import (
 	"net/http/httptest"
 	"os"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/webpush"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/webpush"
 )
 
 // run generates disposable subscription and VAPID keys for this local example only.

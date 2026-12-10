@@ -13,7 +13,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // New creates a bounded client without I/O. Its second result is the owned

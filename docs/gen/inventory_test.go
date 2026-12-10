@@ -106,20 +106,20 @@ func TestInventorySourceDrift(t *testing.T) {
 // TestModuleInventory verifies every module participates and all intentional root replacements survive.
 func TestModuleInventory(t *testing.T) {
 	root := t.TempDir()
-	put(t, root, "go.mod", "module github.com/goforj/notification\n")
+	put(t, root, "go.mod", "module goforj.dev/notification\n")
 	put(t, root, "scripts/module-manifest.txt", ".\ndriver/mail\ndriver/apns\ndriver/sns\ndriver/webpush\nexamples/mail\nexamples/apns\nexamples/sns\nexamples/webpush\nintegration\ndocs\n")
 	for name, replacement := range map[string]string{"driver/mail": "../..", "driver/apns": "../..", "driver/sns": "../..", "driver/webpush": "../..", "examples/mail": "../..", "examples/apns": "../..", "examples/sns": "../..", "examples/webpush": "../..", "integration": ".."} {
-		put(t, root, name+"/go.mod", "module fixture\nreplace github.com/goforj/notification => "+replacement+"\n")
+		put(t, root, name+"/go.mod", "module fixture\nreplace goforj.dev/notification => "+replacement+"\n")
 	}
-	put(t, root, "docs/go.mod", "module github.com/goforj/notification/docs\n")
+	put(t, root, "docs/go.mod", "module goforj.dev/notification/docs\n")
 	if err := CheckModules(root); err != nil {
 		t.Fatal(err)
 	}
-	put(t, root, "driver/mail/go.mod", "module fixture\nreplace github.com/goforj/notification => ../../..\n")
+	put(t, root, "driver/mail/go.mod", "module fixture\nreplace goforj.dev/notification => ../../..\n")
 	if err := CheckModules(root); err == nil {
 		t.Fatal("incorrect replacement prefix accepted")
 	}
-	put(t, root, "driver/mail/go.mod", "module fixture\nreplace github.com/goforj/notification => ../..\n")
+	put(t, root, "driver/mail/go.mod", "module fixture\nreplace goforj.dev/notification => ../..\n")
 	put(t, root, "new/go.mod", "module fixture\n")
 	if err := CheckModules(root); err == nil {
 		t.Fatal("uninventoried module accepted")

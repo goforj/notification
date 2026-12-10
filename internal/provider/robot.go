@@ -6,7 +6,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // Signature computes the robot-specific HMAC without exposing signing material.

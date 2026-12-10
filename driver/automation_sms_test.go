@@ -5,16 +5,16 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/apprise"
-	"github.com/goforj/notification/driver/clicksend"
-	"github.com/goforj/notification/driver/homeassistant"
-	"github.com/goforj/notification/driver/ilert"
-	"github.com/goforj/notification/driver/nextcloudtalk"
-	"github.com/goforj/notification/driver/plivo"
-	"github.com/goforj/notification/driver/signal"
-	"github.com/goforj/notification/driver/telnyx"
-	"github.com/goforj/notification/driver/vonage"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/apprise"
+	"goforj.dev/notification/driver/clicksend"
+	"goforj.dev/notification/driver/homeassistant"
+	"goforj.dev/notification/driver/ilert"
+	"goforj.dev/notification/driver/nextcloudtalk"
+	"goforj.dev/notification/driver/plivo"
+	"goforj.dev/notification/driver/signal"
+	"goforj.dev/notification/driver/telnyx"
+	"goforj.dev/notification/driver/vonage"
 )
 
 // TestRelayAndSMSBoundaries checks explicit relay acceptance and provider-specific size limits.

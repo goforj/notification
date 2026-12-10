@@ -16,12 +16,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/gotify"
-	"github.com/goforj/notification/driver/ntfy"
-	"github.com/goforj/notification/notificationtest"
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/wait"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/gotify"
+	"goforj.dev/notification/driver/ntfy"
+	"goforj.dev/notification/notificationtest"
 )
 
 // pinned binds integration claims to immutable upstream images.

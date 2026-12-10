@@ -8,8 +8,8 @@ import (
 	"regexp"
 	"unicode/utf16"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/internal/provider"
+	"goforj.dev/notification"
+	"goforj.dev/notification/internal/provider"
 )
 
 // Config supplies a channel access token and a user, group or room recipient.

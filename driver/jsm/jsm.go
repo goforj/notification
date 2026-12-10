@@ -11,8 +11,8 @@ import (
 	"regexp"
 	"unicode/utf8"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/internal/provider"
+	"goforj.dev/notification"
+	"goforj.dev/notification/internal/provider"
 )
 
 // Config supplies JSM Operations credentials and optional fixed Send defaults.

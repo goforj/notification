@@ -7,7 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/goforj/notification/docs/gen"
+	"goforj.dev/notification/docs/gen"
 )
 
 // main keeps research refreshes separate from ordinary documentation generation.

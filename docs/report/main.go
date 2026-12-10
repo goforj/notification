@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/goforj/notification/docs/gen"
+	"goforj.dev/notification/docs/gen"
 )
 
 // main refuses to publish evidence from missing, failed or incomplete executions.

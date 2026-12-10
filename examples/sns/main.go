@@ -11,8 +11,8 @@ import (
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/sns"
-	"github.com/goforj/notification"
-	notificationsns "github.com/goforj/notification/driver/sns"
+	"goforj.dev/notification"
+	notificationsns "goforj.dev/notification/driver/sns"
 )
 
 // run demonstrates caller-owned AWS credentials, region and HTTP connection policy.

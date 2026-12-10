@@ -55,25 +55,25 @@ The root module uses only the standard library. Mail, APNs, SNS and Web Push are
 Install the latest release:
 
 ```sh
-go get github.com/goforj/notification
+go get goforj.dev/notification
 ```
 
-All drivers except Mail, APNs, SNS and Web Push are packages in the root module. Import them from `github.com/goforj/notification/driver/<name>`; they need no separate installation.
+All drivers except Mail, APNs, SNS and Web Push are packages in the root module. Import them from `goforj.dev/notification/driver/<name>`; they need no separate installation.
 
 Install only the optional modules you use:
 
 ```sh
 # Mail
-go get github.com/goforj/notification/driver/mail
+go get goforj.dev/notification/driver/mail
 
 # Apple APNs
-go get github.com/goforj/notification/driver/apns
+go get goforj.dev/notification/driver/apns
 
 # Amazon SNS
-go get github.com/goforj/notification/driver/sns
+go get goforj.dev/notification/driver/sns
 
 # Web Push
-go get github.com/goforj/notification/driver/webpush
+go get goforj.dev/notification/driver/webpush
 ```
 
 Mail borrows an application-owned `*mail.Mailer` and configured recipients. Mail owns sender defaults, email composition and transport. The other optional modules isolate their AWS SDK or cryptographic dependencies from the root module. See [Mail integration](docs/mail.md) and [provider capabilities](docs/provider-capabilities.md) for supported operations and limits.

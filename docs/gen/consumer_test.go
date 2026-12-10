@@ -19,19 +19,19 @@ func TestConsumerSource(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{`_ "github.com/goforj/notification/driver/mail"`, `_ "github.com/goforj/notification/driver/sns"`, `notification.SenderFunc(`, `sender.Send(nil,`, `calls != 1`, `notification.ErrOutcomeUnknown`, `http.StatusRequestTimeout`, `failure.RetryAfter()`} {
+	for _, want := range []string{`_ "goforj.dev/notification/driver/mail"`, `_ "goforj.dev/notification/driver/sns"`, `notification.SenderFunc(`, `sender.Send(nil,`, `calls != 1`, `notification.ErrOutcomeUnknown`, `http.StatusRequestTimeout`, `failure.RetryAfter()`} {
 		if !bytes.Contains(source, []byte(want)) {
 			t.Fatal("consumer contract absent", want)
 		}
 	}
-	if bytes.Count(source, []byte(`"github.com/goforj/notification/driver/webhook"`)) != 1 {
+	if bytes.Count(source, []byte(`"goforj.dev/notification/driver/webhook"`)) != 1 {
 		t.Fatal("webhook imported twice")
 	}
 }
 
 // TestConsumerSelection refuses missing module versions or replacement resolution after public downloads.
 func TestConsumerSelection(t *testing.T) {
-	const module = "github.com/goforj/notification"
+	const module = "goforj.dev/notification"
 	for _, data := range []string{`not json`, ``, `{"Path":"` + module + `"}`, `{"Path":"` + module + `","Version":"v0.1.0","Replace":{"Dir":"/tmp/local"}}`} {
 		if err := checkConsumerSelection([]byte(data), []string{module}); err == nil {
 			t.Fatal("invalid resolution accepted", data)
@@ -71,13 +71,13 @@ func TestConsumerEnvironment(t *testing.T) {
 func TestConsumerModuleInventory(t *testing.T) {
 	root := fixture(t)
 	put(t, root, "scripts/module-manifest.txt", ".\ndriver/mail\n")
-	put(t, root, "driver/mail/go.mod", "module wrong/path\nreplace github.com/goforj/notification => ../..\n")
+	put(t, root, "driver/mail/go.mod", "module wrong/path\nreplace goforj.dev/notification => ../..\n")
 	if _, err := consumerModules(root); err == nil {
 		t.Fatal("wrong runtime module path accepted")
 	}
-	put(t, root, "driver/mail/go.mod", "module github.com/goforj/notification/driver/mail\nreplace github.com/goforj/notification => ../..\n")
+	put(t, root, "driver/mail/go.mod", "module goforj.dev/notification/driver/mail\nreplace goforj.dev/notification => ../..\n")
 	modules, err := consumerModules(root)
-	if err != nil || len(modules) != 2 || modules[1] != "github.com/goforj/notification/driver/mail" {
+	if err != nil || len(modules) != 2 || modules[1] != "goforj.dev/notification/driver/mail" {
 		t.Fatal(modules, err)
 	}
 	put(t, root, "scripts/module-manifest.txt", ".\n")
@@ -102,7 +102,7 @@ func TestConsumerModuleInventory(t *testing.T) {
 
 // TestConsumerPhases keeps independent adapter checks from explicitly upgrading their root dependency.
 func TestConsumerPhases(t *testing.T) {
-	const base = "github.com/goforj/notification"
+	const base = "goforj.dev/notification"
 	modules := []string{base, base + "/driver/mail", base + "/driver/sns"}
 	phases := consumerPhases(modules, []Driver{{Package: "driver/log"}, {Package: "driver/mail"}, {Package: "driver/sns"}})
 	if len(phases) != 4 || len(phases[0].drivers) != 3 || len(phases[1].drivers) != 1 || phases[1].drivers[0].Package != "driver/log" {

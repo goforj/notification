@@ -6,7 +6,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // TestMessageFake checks capture ownership, configured failures and validation parity.

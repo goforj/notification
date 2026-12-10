@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/goforj/notification/docs/gen"
+	"goforj.dev/notification/docs/gen"
 )
 
 // main reports drift before repository validation silently omits a nested module.

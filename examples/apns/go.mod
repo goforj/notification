@@ -1,14 +1,14 @@
-module github.com/goforj/notification/examples/apns
+module goforj.dev/notification/examples/apns
 
 go 1.24.0
 
 require (
-	github.com/goforj/notification v0.1.0
-	github.com/goforj/notification/driver/apns v0.1.0
+	goforj.dev/notification v0.2.0
+	goforj.dev/notification/driver/apns v0.2.0
 )
 
 require github.com/golang-jwt/jwt/v5 v5.3.1 // indirect
 
-replace github.com/goforj/notification => ../..
+replace goforj.dev/notification => ../..
 
-replace github.com/goforj/notification/driver/apns => ../../driver/apns
+replace goforj.dev/notification/driver/apns => ../../driver/apns

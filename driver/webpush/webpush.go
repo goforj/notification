@@ -16,9 +16,9 @@ import (
 	"time"
 
 	"github.com/SherClockHolmes/webpush-go"
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/internal/httptransport"
-	"github.com/goforj/notification/internal/provider"
+	"goforj.dev/notification"
+	"goforj.dev/notification/internal/httptransport"
+	"goforj.dev/notification/internal/provider"
 )
 
 // Subscription is the browser PushSubscription representation, interoperable with the underlying Web Push library.

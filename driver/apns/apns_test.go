@@ -17,9 +17,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/notificationtest"
 	"github.com/golang-jwt/jwt/v5"
+	"goforj.dev/notification"
+	"goforj.dev/notification/notificationtest"
 )
 
 // signingKey creates disposable signing material for local native-protocol verification.

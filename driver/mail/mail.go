@@ -5,8 +5,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/goforj/mail"
-	"github.com/goforj/notification"
+	"goforj.dev/mail"
+	"goforj.dev/notification"
 )
 
 // Mailer is the borrowed goforj/mail send capability, including Mail defaults.

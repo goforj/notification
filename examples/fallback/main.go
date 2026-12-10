@@ -8,8 +8,8 @@ import (
 	"net/http/httptest"
 	"os"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/webhook"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/webhook"
 )
 
 // run demonstrates real HTTP fallback and explicit process-local deduplication.

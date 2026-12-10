@@ -6,8 +6,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/internal/provider"
+	"goforj.dev/notification"
+	"goforj.dev/notification/internal/provider"
 )
 
 // Config fixes a trusted ifttt destination and caller-owned connection policy.

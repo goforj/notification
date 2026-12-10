@@ -12,8 +12,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/apns"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/apns"
 )
 
 // run supplies ephemeral credentials so the runnable example never contacts Apple.

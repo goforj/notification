@@ -8,7 +8,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/goforj/notification/docs/gen"
+	"goforj.dev/notification/docs/gen"
 )
 
 // main verifies one published commit or tag without changing the checkout or creating a release.

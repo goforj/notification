@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // TestingT is the minimal reporting capability used by the conformance inventory.

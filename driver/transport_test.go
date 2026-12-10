@@ -8,11 +8,11 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/jsm"
-	"github.com/goforj/notification/driver/opsgenie"
-	"github.com/goforj/notification/driver/pagerduty"
-	"github.com/goforj/notification/driver/twilio"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/jsm"
+	"goforj.dev/notification/driver/opsgenie"
+	"goforj.dev/notification/driver/pagerduty"
+	"goforj.dev/notification/driver/twilio"
 )
 
 // borrowedTransport records calls and closure independently of the configured driver.

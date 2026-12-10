@@ -1,17 +1,17 @@
 # GoForj Mail integration
 
-The optional `github.com/goforj/notification/driver/mail` module borrows an existing GoForj Mailer. Configure the email provider once in Mail, then pass that Mailer to `notificationmail.New(mailer, recipients...)`. The adapter does not duplicate credentials, select providers, close the Mailer, or start background work. The root notification module remains independent of email dependencies.
+The optional `goforj.dev/notification/driver/mail` module borrows an existing GoForj Mailer. Configure the email provider once in Mail, then pass that Mailer to `notificationmail.New(mailer, recipients...)`. The adapter does not duplicate credentials, select providers, close the Mailer, or start background work. The root notification module remains independent of email dependencies.
 
 | Email transport | Mail package | Notification integration |
 | --- | --- | --- |
-| SMTP, including compatible hosted SMTP services | github.com/goforj/mail/mailsmtp | Pass its configured Mailer to the adapter |
-| SendGrid | github.com/goforj/mail/mailsendgrid | Same adapter |
-| Resend | github.com/goforj/mail/mailresend | Same adapter |
-| Mailgun | github.com/goforj/mail/mailmailgun | Same adapter |
-| Postmark | github.com/goforj/mail/mailpostmark | Same adapter |
-| Amazon SES | github.com/goforj/mail/mailses | Same adapter; requires the separate Mail SES module |
+| SMTP, including compatible hosted SMTP services | goforj.dev/mail/mailsmtp | Pass its configured Mailer to the adapter |
+| SendGrid | goforj.dev/mail/mailsendgrid | Same adapter |
+| Resend | goforj.dev/mail/mailresend | Same adapter |
+| Mailgun | goforj.dev/mail/mailmailgun | Same adapter |
+| Postmark | goforj.dev/mail/mailpostmark | Same adapter |
+| Amazon SES | goforj.dev/mail/mailses | Same adapter; requires the separate Mail SES module |
 
-The current adapter uses Mail v0.3.1. Mail owns provider configuration, default sender and reply-to settings, MIME encoding, address/header validation and network policy. Configure HTTP clients and transports on the Mail driver. Notification's HTTPConfig does not apply to an independently configured Mailer.
+The current adapter uses Mail v0.4.0. Mail owns provider configuration, default sender and reply-to settings, MIME encoding, address/header validation and network policy. Configure HTTP clients and transports on the Mail driver. Notification's HTTPConfig does not apply to an independently configured Mailer.
 
 A common notification Message maps Title to the subject and Body to plain text. Destinations come from adapter configuration. For application recipient planning, the existing typed mail.Payload contains Subject, Text and HTML, while the planned endpoint supplies one recipient. Provider-specific email features such as attachments remain in Mail; they do not become untyped fields on the common notification Message.
 

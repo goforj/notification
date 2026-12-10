@@ -13,9 +13,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/incidentio"
-	"github.com/goforj/notification/driver/whatsapp"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/incidentio"
+	"goforj.dev/notification/driver/whatsapp"
 )
 
 // TestWhatsAppTemplateWireLimit measures the serialized envelope, including escaping and metadata.

@@ -10,8 +10,8 @@ import (
 	"regexp"
 	"unicode/utf8"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/internal/provider"
+	"goforj.dev/notification"
+	"goforj.dev/notification/internal/provider"
 )
 
 // Config supplies a Twilio account and either a sender or Messaging Service.

@@ -44,7 +44,7 @@ func TestPrograms(t *testing.T) {
 				args = append(args, "-race")
 			}
 			if os.Getenv("NOTIFICATION_EXAMPLE_COVERAGE") != "" {
-				args = append(args, "-cover", "-covermode=atomic", "-coverpkg=github.com/goforj/notification/...")
+				args = append(args, "-cover", "-covermode=atomic", "-coverpkg=goforj.dev/notification/...")
 			}
 			target := "./" + filepath.Dir(path)
 			nested := false

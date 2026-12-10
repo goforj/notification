@@ -133,7 +133,7 @@ func consumerModules(root string) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	const base = "github.com/goforj/notification"
+	const base = "goforj.dev/notification"
 	modules := []string{base}
 	for _, name := range inventory {
 		if !strings.HasPrefix(name, "driver/") {
@@ -158,7 +158,7 @@ func consumerSource(drivers []Driver) ([]byte, error) {
 		return nil, fmt.Errorf("driver catalog is empty")
 	}
 	var source strings.Builder
-	source.WriteString("package main\nimport (\n\"context\"\n\"fmt\"\n\"errors\"\n\"io\"\n\"net/http\"\n\"strings\"\n\"time\"\n\"github.com/goforj/notification\"\n\"github.com/goforj/notification/driver/webhook\"\n")
+	source.WriteString("package main\nimport (\n\"context\"\n\"fmt\"\n\"errors\"\n\"io\"\n\"net/http\"\n\"strings\"\n\"time\"\n\"goforj.dev/notification\"\n\"goforj.dev/notification/driver/webhook\"\n")
 	seen := map[string]bool{}
 	for _, driver := range drivers {
 		if !regexp.MustCompile(`^driver/[a-z][a-z0-9]*$`).MatchString(driver.Package) || seen[driver.Package] {
@@ -168,7 +168,7 @@ func consumerSource(drivers []Driver) ([]byte, error) {
 		if driver.Package == "driver/webhook" {
 			continue
 		}
-		source.WriteString("_ " + strconv.Quote("github.com/goforj/notification/"+driver.Package) + "\n")
+		source.WriteString("_ " + strconv.Quote("goforj.dev/notification/"+driver.Package) + "\n")
 	}
 	source.WriteString(`)
 // failureTransport supplies deterministic error responses without contacting a receiver.

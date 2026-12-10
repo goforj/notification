@@ -35,7 +35,7 @@ func constructorExample(root string, driver Driver) (API, Example, error) {
 	name := ""
 	for _, imported := range file.Imports {
 		path, err := strconv.Unquote(imported.Path.Value)
-		if err == nil && path == "github.com/goforj/notification/"+driver.Package {
+		if err == nil && path == "goforj.dev/notification/"+driver.Package {
 			name = filepath.Base(driver.Package)
 			if imported.Name != nil {
 				name = imported.Name.Name

@@ -1,13 +1,13 @@
-module github.com/goforj/notification/examples/mail
+module goforj.dev/notification/examples/mail
 
 go 1.24.0
 
 require (
-	github.com/goforj/mail v0.3.1
-	github.com/goforj/notification v0.1.0
-	github.com/goforj/notification/driver/mail v0.1.0
+	goforj.dev/mail v0.4.0
+	goforj.dev/notification v0.2.0
+	goforj.dev/notification/driver/mail v0.2.0
 )
 
-replace github.com/goforj/notification => ../..
+replace goforj.dev/notification => ../..
 
-replace github.com/goforj/notification/driver/mail => ../../driver/mail
+replace goforj.dev/notification/driver/mail => ../../driver/mail

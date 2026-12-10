@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/notificationfake"
+	"goforj.dev/notification"
+	"goforj.dev/notification/notificationfake"
 )
 
 // run demonstrates testing application code through the Sender capability.

@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/goforj/mail"
-	"github.com/goforj/mail/mailfake"
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/notificationtest"
+	"goforj.dev/mail"
+	"goforj.dev/mail/mailfake"
+	"goforj.dev/notification"
+	"goforj.dev/notification/notificationtest"
 )
 
 // mailerFunc scripts legacy error-only Mail behavior.

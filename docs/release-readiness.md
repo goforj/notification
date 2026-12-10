@@ -52,8 +52,8 @@ The release was published on 2026-11-10 after both toolchains passed all six pub
 
 | Module | Version | Module checksum | go.mod checksum |
 | --- | --- | --- | --- |
-| github.com/goforj/notification | v0.1.0 | h1:AkeInbltueQSCIm+4M77TgPNfa9EobUiBJDjVGU4ixI= | h1:pWKJZS6hFR8ZWqBKN+6pnKBI7Jy5Sckz5xjGNj0opJ8= |
-| github.com/goforj/notification/driver/mail | v0.1.0 | h1:kOBPBQjZoDxw8NxJ1eiOjy8OHCgvgHPIXKA9MeBNHqI= | h1:cu0vO+ENgBkAk5rBmqu/OkabwEMbOttc9eZ+b39saAQ= |
-| github.com/goforj/notification/driver/apns | v0.1.0 | h1:Prx9LovCpFIk/KGWiBaN3UlGkv1pw2XZy+mhcXuk1Ko= | h1:3rB0w7Jsg1Vl8DrJmMer7oIwaIccoTMAcM4ZUTfhYz4= |
-| github.com/goforj/notification/driver/sns | v0.1.0 | h1:tQZ8VDVCnJ1HTHQhVo/j81ME8LfnAE0wNFnkYRtU3ns= | h1:ujDq+BnhE9CSDGoEeZcLTPro8HMTA/4W7Q8+VAk4Y1g= |
-| github.com/goforj/notification/driver/webpush | v0.1.0 | h1:MhU0QxOCNEBydRttOzeSUmuOsE8DAxhtxNxYHI7hcuo= | h1:d3ZV4L4GF0D9YDiFNhvkqGO1QH0mwpZ7WcT8STwuDhc= |
+| goforj.dev/notification | v0.1.0 | h1:AkeInbltueQSCIm+4M77TgPNfa9EobUiBJDjVGU4ixI= | h1:pWKJZS6hFR8ZWqBKN+6pnKBI7Jy5Sckz5xjGNj0opJ8= |
+| goforj.dev/notification/driver/mail | v0.1.0 | h1:kOBPBQjZoDxw8NxJ1eiOjy8OHCgvgHPIXKA9MeBNHqI= | h1:cu0vO+ENgBkAk5rBmqu/OkabwEMbOttc9eZ+b39saAQ= |
+| goforj.dev/notification/driver/apns | v0.1.0 | h1:Prx9LovCpFIk/KGWiBaN3UlGkv1pw2XZy+mhcXuk1Ko= | h1:3rB0w7Jsg1Vl8DrJmMer7oIwaIccoTMAcM4ZUTfhYz4= |
+| goforj.dev/notification/driver/sns | v0.1.0 | h1:tQZ8VDVCnJ1HTHQhVo/j81ME8LfnAE0wNFnkYRtU3ns= | h1:ujDq+BnhE9CSDGoEeZcLTPro8HMTA/4W7Q8+VAk4Y1g= |
+| goforj.dev/notification/driver/webpush | v0.1.0 | h1:MhU0QxOCNEBydRttOzeSUmuOsE8DAxhtxNxYHI7hcuo= | h1:d3ZV4L4GF0D9YDiFNhvkqGO1QH0mwpZ7WcT8STwuDhc= |

@@ -8,8 +8,8 @@ import (
 	"log/slog"
 	"os"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/log"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/log"
 )
 
 // run demonstrates the common message API with a local capture driver.

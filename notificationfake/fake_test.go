@@ -6,7 +6,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // TestDispatchFake verifies validation, isolation and explicit outcome scripting.
