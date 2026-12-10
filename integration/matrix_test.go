@@ -14,11 +14,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/testcontainers/testcontainers-go"
+	"github.com/testcontainers/testcontainers-go/wait"
 	"goforj.dev/notification"
 	"goforj.dev/notification/driver/matrix"
 	"goforj.dev/notification/notificationtest"
-	"github.com/testcontainers/testcontainers-go"
-	"github.com/testcontainers/testcontainers-go/wait"
 )
 
 // matrixServer starts one non-federating SQLite homeserver with disposable local registration.

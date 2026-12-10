@@ -226,7 +226,7 @@
     }
   },
   "toolchain": "go version go1.27.0 darwin/arm64",
-  "source_fingerprint": "bcec8a073a96c1f1dd581e0cf32132ce5898ce3c38e43415583e9130aec7a698",
+  "source_fingerprint": "16b5742e6fa7505a0d39750ed82cc8f74d65326d891b97d16846b1212075e6d4",
   "unit_tests_passed": 388,
   "covered_statements": 2239,
   "total_statements": 2239,

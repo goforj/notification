@@ -3,8 +3,8 @@ module goforj.dev/notification/integration
 go 1.24.0
 
 require (
-	goforj.dev/notification v0.2.0
 	github.com/testcontainers/testcontainers-go v0.39.0
+	goforj.dev/notification v0.2.0
 )
 
 require (

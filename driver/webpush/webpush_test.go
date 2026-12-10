@@ -22,9 +22,9 @@ import (
 	"time"
 
 	"github.com/SherClockHolmes/webpush-go"
+	"github.com/golang-jwt/jwt/v5"
 	"goforj.dev/notification"
 	"goforj.dev/notification/notificationtest"
-	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/hkdf"
 )
 

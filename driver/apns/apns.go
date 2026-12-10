@@ -12,10 +12,10 @@ import (
 	"sync"
 	"time"
 
+	"github.com/golang-jwt/jwt/v5"
 	"goforj.dev/notification"
 	"goforj.dev/notification/internal/httptransport"
 	"goforj.dev/notification/internal/provider"
-	"github.com/golang-jwt/jwt/v5"
 )
 
 // Config supplies a token-authentication signing key and one configured application device.
