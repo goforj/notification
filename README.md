@@ -28,20 +28,6 @@
 </p>
 <!-- goforj:navigation:end -->
 
-## Features
-
-<table>
-<thead><tr><th align="left" width="220">Feature</th><th align="left">What you get</th></tr></thead>
-<tbody>
-<tr><td width="220" nowrap><img src="docs/assets/badges/intent.svg" width="22" height="22" alt="" align="absmiddle"> <strong>Simple messages</strong></td><td>Send a title and body through a configured driver.</td></tr>
-<tr><td width="220" nowrap><img src="docs/assets/badges/policy.svg" width="22" height="22" alt="" align="absmiddle"> <strong>Recipient policy</strong></td><td>Optionally resolve recipients and apply channel preferences and fallback.</td></tr>
-<tr><td width="220" nowrap><img src="docs/assets/badges/channels.svg" width="22" height="22" alt="" align="absmiddle"> <strong>Typed channels</strong></td><td>Render channel-specific content with typed renderers and transports.</td></tr>
-<tr><td width="220" nowrap><img src="docs/assets/badges/identity.svg" width="22" height="22" alt="" align="absmiddle"> <strong>Explicit identity</strong></td><td>Optional process-local deduplication preserves accepted channels.</td></tr>
-<tr><td width="220" nowrap><img src="docs/assets/badges/diagnostics.svg" width="22" height="22" alt="" align="absmiddle"> <strong>Safe diagnostics</strong></td><td>Built-in errors and logs omit endpoints, credentials and message content.</td></tr>
-<tr><td width="220" nowrap><img src="docs/assets/badges/testing.svg" width="22" height="22" alt="" align="absmiddle"> <strong>Isolated testing</strong></td><td>Capture messages through the Sender interface.</td></tr>
-</tbody>
-</table>
-
 ## Quick Start
 
 Configure a driver once, then send a title and body. The [complete program](examples/quickstart/main.go) includes the imports:
@@ -62,6 +48,8 @@ fmt.Println("message captured")
 ```
 
 The log driver records a local capture without logging message content. Replace it with a provider driver to use the same `Send` call for real notifications. `Send` is synchronous and performs no retries or background work. Success means the driver handled the message, not that the recipient received it.
+
+If you configure multiple senders with [`notification.Fallback`](#composition), it stops when a provider may already have accepted the message. Trying the next sender could deliver it twice.
 
 For your own application, use the [installation commands](#installation) below.
 
