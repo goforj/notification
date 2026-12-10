@@ -5,7 +5,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/goforj/mail"
+	"goforj.dev/mail"
 	"goforj.dev/notification"
 )
 

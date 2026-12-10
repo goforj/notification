@@ -74,7 +74,7 @@ Generic JSON sends `{ "title": "...", "body": "..." }` and classifies 2xx as pro
 
 ## Mail behavior
 
-The optional `driver/mail` module configures recipients with `New(mailer, addresses...)` and delegates to `github.com/goforj/mail` v0.3.1. Mail owns sender defaults, recipients, header validation, providers, and transport. A nil legacy Mail error maps to accepted, never delivered, with idempotency support unproven. Legacy errors map to unknown because the error-only interface cannot reliably prove provider rejection. Cancellation identities remain inspectable.
+The optional `driver/mail` module configures recipients with `New(mailer, addresses...)` and delegates to `goforj.dev/mail` v0.4.0. Mail owns sender defaults, recipients, header validation, providers, and transport. A nil legacy Mail error maps to accepted, never delivered, with idempotency support unproven. Legacy errors map to unknown because the error-only interface cannot reliably prove provider rejection. Cancellation identities remain inspectable.
 
 ## Implementation boundary
 

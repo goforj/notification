@@ -10,8 +10,8 @@ import (
 	"os"
 	"sync/atomic"
 
-	"github.com/goforj/mail"
-	"github.com/goforj/mail/mailresend"
+	"goforj.dev/mail"
+	"goforj.dev/mail/mailresend"
 	"goforj.dev/notification"
 	notificationmail "goforj.dev/notification/driver/mail"
 	"goforj.dev/notification/driver/slack"

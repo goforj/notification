@@ -68,7 +68,7 @@ Adopt these decisions:
 23. Retryability is a typed driver classification. The library does not retry automatically inside `Send`.
 24. Queue workers or application workflows own retry timing, backoff, and maximum attempts.
 25. Quiet hours may suppress, allow, or defer. Deferral requires the application or Queue integration to persist and schedule work.
-26. Email delivery delegates to `github.com/goforj/mail`. Notifications does not implement SMTP or email-provider APIs again.
+26. Email delivery delegates to `goforj.dev/mail`. Notifications does not implement SMTP or email-provider APIs again.
 27. Localization integrates through a narrow renderer seam and an explicit canonical recipient locale. The root module does not require a concrete Localization package.
 28. In-app inbox delivery is an optional driver and store contract. Authorization of inbox reads remains application-owned.
 29. Push delivery begins with a generic device-endpoint contract only after endpoint ownership and invalidation semantics are proven.
@@ -215,7 +215,7 @@ The root sibling library owns:
 
 Separate modules may own:
 
-- Mail delivery through `github.com/goforj/mail`;
+- Mail delivery through `goforj.dev/mail`;
 - generic webhook and chat-webhook transports through `httpx`;
 - SMS provider packs;
 - incident-management provider packs;

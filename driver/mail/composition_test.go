@@ -13,12 +13,12 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/goforj/mail"
-	"github.com/goforj/mail/mailmailgun"
-	"github.com/goforj/mail/mailpostmark"
-	"github.com/goforj/mail/mailresend"
-	"github.com/goforj/mail/mailsendgrid"
-	"github.com/goforj/mail/mailsmtp"
+	"goforj.dev/mail"
+	"goforj.dev/mail/mailmailgun"
+	"goforj.dev/mail/mailpostmark"
+	"goforj.dev/mail/mailresend"
+	"goforj.dev/mail/mailsendgrid"
+	"goforj.dev/mail/mailsmtp"
 	"goforj.dev/notification"
 	"goforj.dev/notification/notificationtest"
 )
