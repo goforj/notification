@@ -19,8 +19,8 @@ import (
 	"github.com/goforj/mail/mailresend"
 	"github.com/goforj/mail/mailsendgrid"
 	"github.com/goforj/mail/mailsmtp"
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/notificationtest"
+	"goforj.dev/notification"
+	"goforj.dev/notification/notificationtest"
 )
 
 // TestProviderComposition exercises real Mail drivers through the borrowed Mailer boundary.

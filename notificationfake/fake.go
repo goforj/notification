@@ -5,7 +5,7 @@ import (
 	"context"
 	"sync"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // Fake is an isolated, concurrency-safe Sender that validates and captures messages.

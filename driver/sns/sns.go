@@ -9,8 +9,8 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/sns"
 	"github.com/aws/smithy-go"
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/internal/provider"
+	"goforj.dev/notification"
+	"goforj.dev/notification/internal/provider"
 )
 
 // Publisher is the borrowed AWS SDK v2 publish capability, including application credential and HTTP policy.

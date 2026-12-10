@@ -11,7 +11,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // TestRequestValidation proves preflight bounds fail before any network call.

@@ -9,7 +9,7 @@ Generated from the driver catalog by `go -C docs run ./readme`. See [portable de
 - Configuration: Optional module; borrowed AWS SDK v2 publisher and one topic, endpoint or phone.
 - Accepted when: Native SNS message ID.
 - Verification: Local protocol tests; hosted verification pending.
-- Optional module: `github.com/goforj/notification/driver/sns`. See [installation](../README.md#installation).
+- Optional module: `goforj.dev/notification/driver/sns`. See [installation](../README.md#installation).
 - [Provider protocol reference](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html).
 
 ## Apple APNs
@@ -19,7 +19,7 @@ Generated from the driver catalog by `go -C docs run ./readme`. See [portable de
 - Configuration: Optional module; device/topic and ES256 credentials or explicit certificate transport.
 - Accepted when: HTTP/2 acceptance and request ID.
 - Verification: Local protocol tests; hosted verification pending.
-- Optional module: `github.com/goforj/notification/driver/apns`. See [installation](../README.md#installation).
+- Optional module: `goforj.dev/notification/driver/apns`. See [installation](../README.md#installation).
 - [Provider protocol reference](https://developer.apple.com/documentation/usernotifications/sending-notification-requests-to-apns).
 
 ## Apprise API
@@ -414,7 +414,7 @@ Generated from the driver catalog by `go -C docs run ./readme`. See [portable de
 - Configuration: Optional module; browser subscription, VAPID keys/contact and delivery headers.
 - Accepted when: Encrypted push-service acceptance.
 - Verification: Local protocol tests; hosted verification pending.
-- Optional module: `github.com/goforj/notification/driver/webpush`. See [installation](../README.md#installation).
+- Optional module: `goforj.dev/notification/driver/webpush`. See [installation](../README.md#installation).
 - [Provider protocol reference](https://web.dev/articles/push-notifications-web-push-protocol).
 
 ## Webhook

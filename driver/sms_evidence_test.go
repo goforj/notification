@@ -8,9 +8,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/clicksend"
-	"github.com/goforj/notification/driver/vonage"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/clicksend"
+	"goforj.dev/notification/driver/vonage"
 )
 
 // TestVonageSegmentEvidence preserves accepted parts and refuses to retry partial or ambiguous submissions.

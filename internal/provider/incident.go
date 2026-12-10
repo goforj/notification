@@ -3,7 +3,7 @@ package provider
 import (
 	"context"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // Incident centralizes safe validation while native drivers retain lifecycle wire contracts.

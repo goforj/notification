@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // Hook pairs provider-owned plain-message rendering and acknowledgement rules.

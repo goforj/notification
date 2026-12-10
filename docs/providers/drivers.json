@@ -9,7 +9,7 @@
       "verification": "Local protocol tests; hosted verification pending",
       "protocol_source": "https://docs.aws.amazon.com/sns/latest/api/API_Publish.html",
       "acceptance_summary": "Native SNS message ID",
-      "module": "github.com/goforj/notification/driver/sns"
+      "module": "goforj.dev/notification/driver/sns"
     },
     {
       "id": "apns",
@@ -19,7 +19,7 @@
       "verification": "Local protocol tests; hosted verification pending",
       "protocol_source": "https://developer.apple.com/documentation/usernotifications/sending-notification-requests-to-apns",
       "acceptance_summary": "HTTP/2 acceptance and request ID",
-      "module": "github.com/goforj/notification/driver/apns"
+      "module": "goforj.dev/notification/driver/apns"
     },
     {
       "id": "apprise",
@@ -416,7 +416,7 @@
       "verification": "Local protocol tests; hosted verification pending",
       "protocol_source": "https://web.dev/articles/push-notifications-web-push-protocol",
       "acceptance_summary": "Encrypted push-service acceptance",
-      "module": "github.com/goforj/notification/driver/webpush"
+      "module": "goforj.dev/notification/driver/webpush"
     },
     {
       "id": "webhook",

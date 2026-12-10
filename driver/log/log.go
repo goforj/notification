@@ -5,7 +5,7 @@ import (
 	"context"
 	"log/slog"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // Driver writes categorical attempt information to a borrowed concurrency-safe logger.

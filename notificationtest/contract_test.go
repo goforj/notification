@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // report captures expected failures to prove the inventory catches faulty drivers.

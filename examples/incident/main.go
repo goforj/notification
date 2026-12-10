@@ -10,8 +10,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/pagerduty"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/pagerduty"
 )
 
 // run uses fake credentials and a local acknowledgement, never a hosted account.

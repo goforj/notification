@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/internal/httptransport"
-	"github.com/goforj/notification/internal/provider"
+	"goforj.dev/notification"
+	"goforj.dev/notification/internal/httptransport"
+	"goforj.dev/notification/internal/provider"
 	"github.com/golang-jwt/jwt/v5"
 )
 

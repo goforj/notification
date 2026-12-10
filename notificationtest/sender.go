@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // Sender runs the common message contract against a real configured driver.

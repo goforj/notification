@@ -17,8 +17,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/notificationtest"
+	"goforj.dev/notification"
+	"goforj.dev/notification/notificationtest"
 	"github.com/golang-jwt/jwt/v5"
 )
 

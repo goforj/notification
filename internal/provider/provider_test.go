@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // TestWireUtilities validates bounds and deliberate internal serialization failures.

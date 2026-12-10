@@ -1,10 +1,10 @@
-module github.com/goforj/notification/examples/webpush
+module goforj.dev/notification/examples/webpush
 
 go 1.24.0
 
 require (
-	github.com/goforj/notification v0.1.0
-	github.com/goforj/notification/driver/webpush v0.1.0
+	goforj.dev/notification v0.2.0
+	goforj.dev/notification/driver/webpush v0.2.0
 )
 
 require (
@@ -13,6 +13,6 @@ require (
 	golang.org/x/crypto v0.46.0 // indirect
 )
 
-replace github.com/goforj/notification => ../..
+replace goforj.dev/notification => ../..
 
-replace github.com/goforj/notification/driver/webpush => ../../driver/webpush
+replace goforj.dev/notification/driver/webpush => ../../driver/webpush

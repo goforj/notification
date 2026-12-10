@@ -3,7 +3,7 @@ package provider
 import (
 	"unicode/utf8"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // SMSText bounds a single portable SMS submission without truncating or silently splitting it.

@@ -12,9 +12,9 @@ import (
 
 	"github.com/goforj/mail"
 	"github.com/goforj/mail/mailresend"
-	"github.com/goforj/notification"
-	notificationmail "github.com/goforj/notification/driver/mail"
-	"github.com/goforj/notification/driver/slack"
+	"goforj.dev/notification"
+	notificationmail "goforj.dev/notification/driver/mail"
+	"goforj.dev/notification/driver/slack"
 )
 
 // run demonstrates one application-owned Mailer reused for notification composition.

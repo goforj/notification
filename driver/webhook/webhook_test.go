@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/internal/httptransport"
-	"github.com/goforj/notification/notificationtest"
+	"goforj.dev/notification"
+	"goforj.dev/notification/internal/httptransport"
+	"goforj.dev/notification/notificationtest"
 )
 
 // newDriver constructs a local fixture with explicit private-network permission.

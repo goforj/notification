@@ -1,4 +1,4 @@
-module github.com/goforj/notification/driver/sns
+module goforj.dev/notification/driver/sns
 
 go 1.24.0
 
@@ -6,7 +6,7 @@ require (
 	github.com/aws/aws-sdk-go-v2 v1.47.8
 	github.com/aws/aws-sdk-go-v2/service/sns v1.47.10
 	github.com/aws/smithy-go v1.28.8
-	github.com/goforj/notification v0.1.0
+	goforj.dev/notification v0.2.0
 )
 
 require (
@@ -14,4 +14,4 @@ require (
 	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.11 // indirect
 )
 
-replace github.com/goforj/notification => ../..
+replace goforj.dev/notification => ../..

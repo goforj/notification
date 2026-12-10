@@ -8,8 +8,8 @@ import (
 	"os"
 	"sync/atomic"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/notificationfake"
+	"goforj.dev/notification"
+	"goforj.dev/notification/notificationfake"
 )
 
 // run keeps application metrics outside transport and notification policy.

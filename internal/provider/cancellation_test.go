@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // canceledBody models caller cancellation after successful headers but before a complete native acknowledgement.

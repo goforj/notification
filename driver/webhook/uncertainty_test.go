@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // TestServerErrorDoesNotReplayAcceptedWork models a receiver committing a side effect before losing its success response.

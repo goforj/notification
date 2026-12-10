@@ -39,14 +39,14 @@ func freshUnit(t *testing.T, root string) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	putJSON(t, root, "docs/unit-results.json", UnitEvidence{SourceFingerprint: fingerprint, CoveredStatements: 1, TotalStatements: 1, UnitTestsPassed: 1, Packages: map[string]PackageCoverage{"github.com/goforj/notification": {Covered: 1, Total: 1}}})
+	putJSON(t, root, "docs/unit-results.json", UnitEvidence{SourceFingerprint: fingerprint, CoveredStatements: 1, TotalStatements: 1, UnitTestsPassed: 1, Packages: map[string]PackageCoverage{"goforj.dev/notification": {Covered: 1, Total: 1}}})
 }
 
 // fixture builds a tiny real source/example/template composition for validation failures.
 func fixture(t *testing.T) string {
 	t.Helper()
 	root := t.TempDir()
-	put(t, root, "go.mod", "module github.com/goforj/notification\n\ngo 1.24.0\n")
+	put(t, root, "go.mod", "module goforj.dev/notification\n\ngo 1.24.0\n")
 	put(t, root, "fixture.go", "package notification\n// New constructs the fixture.\nfunc New(){}\n")
 	put(t, root, "examples/demo/main.go", `package main
 func main(){
@@ -162,7 +162,7 @@ func TestFingerprintAndRoot(t *testing.T) {
 	if mustFingerprint(t, root) != original {
 		t.Fatal("generated artifacts changed source evidence")
 	}
-	put(t, root, "docs/go.mod", "module github.com/goforj/notification/docs\n")
+	put(t, root, "docs/go.mod", "module goforj.dev/notification/docs\n")
 	found, err := rootFrom(filepath.Join(root, "docs"))
 	if err != nil || found != root {
 		t.Fatal("selected the tooling module", found, err)
@@ -180,7 +180,7 @@ func TestDriverEvidenceAndSearchableNames(t *testing.T) {
 	root := fixture(t)
 	put(t, root, "driver/ntfy/ntfy.go", "package ntfy\n// New constructs a fixture driver.\nfunc New(){}\n")
 	put(t, root, "examples/providers/main.go", `package main
-import "github.com/goforj/notification/driver/ntfy"
+import "goforj.dev/notification/driver/ntfy"
 func main(){
 // snippet:start
 ntfy.New()

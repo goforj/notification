@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/matrix"
-	"github.com/goforj/notification/notificationtest"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/matrix"
+	"goforj.dev/notification/notificationtest"
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/wait"
 )

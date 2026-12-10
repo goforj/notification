@@ -28,7 +28,7 @@ func Root() (string, error) {
 func rootFrom(directory string) (string, error) {
 	for {
 		data, err := os.ReadFile(filepath.Join(directory, "go.mod"))
-		if err == nil && strings.Contains(string(data), "module github.com/goforj/notification\n") {
+		if err == nil && strings.Contains(string(data), "module goforj.dev/notification\n") {
 			return directory, nil
 		}
 		parent := filepath.Dir(directory)

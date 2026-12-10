@@ -1,6 +1,6 @@
 # GoForj Mail integration
 
-The optional `github.com/goforj/notification/driver/mail` module borrows an existing GoForj Mailer. Configure the email provider once in Mail, then pass that Mailer to `notificationmail.New(mailer, recipients...)`. The adapter does not duplicate credentials, select providers, close the Mailer, or start background work. The root notification module remains independent of email dependencies.
+The optional `goforj.dev/notification/driver/mail` module borrows an existing GoForj Mailer. Configure the email provider once in Mail, then pass that Mailer to `notificationmail.New(mailer, recipients...)`. The adapter does not duplicate credentials, select providers, close the Mailer, or start background work. The root notification module remains independent of email dependencies.
 
 | Email transport | Mail package | Notification integration |
 | --- | --- | --- |

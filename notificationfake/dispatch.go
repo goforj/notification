@@ -5,7 +5,7 @@ import (
 	"context"
 	"sync"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // DispatchFake is a concurrency-safe application RequestSender with independent captured snapshots.

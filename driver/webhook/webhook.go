@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/internal/httptransport"
+	"goforj.dev/notification"
+	"goforj.dev/notification/internal/httptransport"
 )
 
 // Format chooses an explicit outbound wire shape.

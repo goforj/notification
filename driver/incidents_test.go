@@ -11,11 +11,11 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/jsm"
-	"github.com/goforj/notification/driver/opsgenie"
-	"github.com/goforj/notification/driver/pagerduty"
-	"github.com/goforj/notification/notificationtest"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/jsm"
+	"goforj.dev/notification/driver/opsgenie"
+	"goforj.dev/notification/driver/pagerduty"
+	"goforj.dev/notification/notificationtest"
 )
 
 // incidentDriver exposes both portable capabilities and resource ownership.

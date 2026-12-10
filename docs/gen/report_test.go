@@ -48,8 +48,8 @@ func TestExecutedEvents(t *testing.T) {
 func TestUnitReport(t *testing.T) {
 	root := fixture(t)
 	put(t, root, "scripts/module-manifest.txt", ".\n")
-	put(t, root, ".artifacts/unit-0.out", "mode: atomic\ngithub.com/goforj/notification/fixture.go:1.1,2.1 2 1\ngithub.com/goforj/notification/examples/demo/main.go:1.1,2.1 3 1\n")
-	put(t, root, ".artifacts/examples.out", "mode: atomic\ngithub.com/goforj/notification/fixture.go:1.1,2.1 2 3\n")
+	put(t, root, ".artifacts/unit-0.out", "mode: atomic\ngoforj.dev/notification/fixture.go:1.1,2.1 2 1\ngoforj.dev/notification/examples/demo/main.go:1.1,2.1 3 1\n")
+	put(t, root, ".artifacts/examples.out", "mode: atomic\ngoforj.dev/notification/fixture.go:1.1,2.1 2 3\n")
 	put(t, root, ".artifacts/unit-0.json", `{"Action":"pass","Package":"fixture","Test":"TestOne"}`)
 	put(t, root, ".artifacts/unit-source.txt", mustFingerprint(t, root))
 	evidence, err := ReportUnit(root)
@@ -59,14 +59,14 @@ func TestUnitReport(t *testing.T) {
 	if evidence.CoveredStatements != 2 || evidence.TotalStatements != 2 || evidence.CommandStatements != 3 || evidence.UnitTestsPassed != 1 || evidence.CoveragePercent != 100 {
 		t.Fatal(evidence)
 	}
-	if len(evidence.Packages) != 1 || evidence.Packages["github.com/goforj/notification"] != (PackageCoverage{Covered: 2, Total: 2}) {
+	if len(evidence.Packages) != 1 || evidence.Packages["goforj.dev/notification"] != (PackageCoverage{Covered: 2, Total: 2}) {
 		t.Fatal("package coverage includes command code or loses measured weights", evidence.Packages)
 	}
 	before, err := os.ReadFile(filepath.Join(root, "docs/unit-results.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	put(t, root, ".artifacts/unit-0.out", "mode: atomic\ngithub.com/goforj/notification/fixture.go:1.1,2.1 2 0\n")
+	put(t, root, ".artifacts/unit-0.out", "mode: atomic\ngoforj.dev/notification/fixture.go:1.1,2.1 2 0\n")
 	put(t, root, ".artifacts/examples.out", "mode: atomic\n")
 	if _, err := ReportUnit(root); err == nil {
 		t.Fatal("partial coverage accepted")

@@ -18,7 +18,7 @@ while IFS= read -r module; do
     index=$((index+1))
     continue
   fi
-  if ! go -C "$module" test -count=1 -json -covermode=atomic -coverpkg=github.com/goforj/notification/... -coverprofile="$PWD/.artifacts/unit-$index.out" ./... > ".artifacts/unit-$index.json"; then
+  if ! go -C "$module" test -count=1 -json -covermode=atomic -coverpkg=goforj.dev/notification/... -coverprofile="$PWD/.artifacts/unit-$index.out" ./... > ".artifacts/unit-$index.json"; then
     cat ".artifacts/unit-$index.json"
     exit 1
   fi

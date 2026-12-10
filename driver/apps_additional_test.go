@@ -10,13 +10,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/expo"
-	"github.com/goforj/notification/driver/fcm"
-	"github.com/goforj/notification/driver/join"
-	"github.com/goforj/notification/driver/matrix"
-	"github.com/goforj/notification/driver/onesignal"
-	"github.com/goforj/notification/driver/whatsapp"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/expo"
+	"goforj.dev/notification/driver/fcm"
+	"goforj.dev/notification/driver/join"
+	"goforj.dev/notification/driver/matrix"
+	"goforj.dev/notification/driver/onesignal"
+	"goforj.dev/notification/driver/whatsapp"
 )
 
 // TestApplicationPushBoundaries exercises refreshing credentials, alternative targets and wire limits.

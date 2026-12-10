@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/notificationtest"
+	"goforj.dev/notification"
+	"goforj.dev/notification/notificationtest"
 )
 
 // TestDriver verifies capture evidence and portable cancellation semantics.

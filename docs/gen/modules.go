@@ -57,7 +57,7 @@ func CheckModules(root string) error {
 		if err != nil {
 			return err
 		}
-		if !regexp.MustCompile(`(?m)^replace\s+github\.com/goforj/notification\s+=>\s+` + regexp.QuoteMeta(replacement) + `\s*$`).Match(data) {
+		if !regexp.MustCompile(`(?m)^replace\s+goforj\.dev/notification\s+=>\s+` + regexp.QuoteMeta(replacement) + `\s*$`).Match(data) {
 			return fmt.Errorf("%s: unpublished root replacement missing", name)
 		}
 	}

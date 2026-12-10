@@ -4,8 +4,8 @@ package whapi
 import (
 	"context"
 	"encoding/json"
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/internal/provider"
+	"goforj.dev/notification"
+	"goforj.dev/notification/internal/provider"
 	"net/http"
 	"regexp"
 )

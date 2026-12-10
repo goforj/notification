@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/internal/provider"
+	"goforj.dev/notification"
+	"goforj.dev/notification/internal/provider"
 )
 
 // Config contains a trusted Slack incoming-webhook URL and transport policy.

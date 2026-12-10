@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // transportFunc adapts a deterministic wire boundary for client-policy tests.

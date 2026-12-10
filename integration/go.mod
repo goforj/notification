@@ -1,9 +1,9 @@
-module github.com/goforj/notification/integration
+module goforj.dev/notification/integration
 
 go 1.24.0
 
 require (
-	github.com/goforj/notification v0.1.0
+	goforj.dev/notification v0.2.0
 	github.com/testcontainers/testcontainers-go v0.39.0
 )
 
@@ -65,4 +65,4 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
-replace github.com/goforj/notification => ..
+replace goforj.dev/notification => ..

@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/goforj/notification"
+	"goforj.dev/notification"
 )
 
 // Request contains one prepared native provider operation with no implicit retries.

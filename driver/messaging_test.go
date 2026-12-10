@@ -9,14 +9,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/dingtalk"
-	"github.com/goforj/notification/driver/feishu"
-	"github.com/goforj/notification/driver/line"
-	"github.com/goforj/notification/driver/twilio"
-	"github.com/goforj/notification/driver/waha"
-	"github.com/goforj/notification/driver/whapi"
-	"github.com/goforj/notification/notificationtest"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/dingtalk"
+	"goforj.dev/notification/driver/feishu"
+	"goforj.dev/notification/driver/line"
+	"goforj.dev/notification/driver/twilio"
+	"goforj.dev/notification/driver/waha"
+	"goforj.dev/notification/driver/whapi"
+	"goforj.dev/notification/notificationtest"
 )
 
 // TestMessagingConstruction rejects invalid configuration before creating a transport.

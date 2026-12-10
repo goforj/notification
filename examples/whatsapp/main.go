@@ -10,8 +10,8 @@ import (
 	"os"
 	"sync/atomic"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/whatsapp"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/whatsapp"
 )
 
 // run keeps template provisioning and customer permissions outside the notification transport.

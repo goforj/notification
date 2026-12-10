@@ -11,8 +11,8 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/internal/httptransport"
+	"goforj.dev/notification"
+	"goforj.dev/notification/internal/httptransport"
 )
 
 // Client owns request bounds and a provider identity. Its transport is nil when borrowed.

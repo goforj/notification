@@ -5,8 +5,8 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/internal/provider"
+	"goforj.dev/notification"
+	"goforj.dev/notification/internal/provider"
 )
 
 // Config supplies a trusted Workflows URL, rather than a retired Office 365 connector.

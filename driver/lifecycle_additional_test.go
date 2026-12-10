@@ -11,14 +11,14 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/goforj/notification"
-	"github.com/goforj/notification/driver/betterstack"
-	"github.com/goforj/notification/driver/firehydrant"
-	"github.com/goforj/notification/driver/goalert"
-	"github.com/goforj/notification/driver/ilert"
-	"github.com/goforj/notification/driver/incidentio"
-	"github.com/goforj/notification/driver/pagertree"
-	"github.com/goforj/notification/driver/signl4"
+	"goforj.dev/notification"
+	"goforj.dev/notification/driver/betterstack"
+	"goforj.dev/notification/driver/firehydrant"
+	"goforj.dev/notification/driver/goalert"
+	"goforj.dev/notification/driver/ilert"
+	"goforj.dev/notification/driver/incidentio"
+	"goforj.dev/notification/driver/pagertree"
+	"goforj.dev/notification/driver/signl4"
 )
 
 // correlatedSender exposes only the lifecycle shared by these native integrations.
