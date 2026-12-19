@@ -1,8 +1,8 @@
 {
   "packages": {
     "goforj.dev/notification": {
-      "covered_statements": 444,
-      "total_statements": 444
+      "covered_statements": 442,
+      "total_statements": 442
     },
     "goforj.dev/notification/driver/apns": {
       "covered_statements": 72,
@@ -13,32 +13,32 @@
       "total_statements": 13
     },
     "goforj.dev/notification/driver/bark": {
-      "covered_statements": 18,
-      "total_statements": 18
+      "covered_statements": 16,
+      "total_statements": 16
     },
     "goforj.dev/notification/driver/betterstack": {
-      "covered_statements": 51,
-      "total_statements": 51
+      "covered_statements": 47,
+      "total_statements": 47
     },
     "goforj.dev/notification/driver/clicksend": {
-      "covered_statements": 34,
-      "total_statements": 34
+      "covered_statements": 32,
+      "total_statements": 32
     },
     "goforj.dev/notification/driver/dingtalk": {
       "covered_statements": 20,
       "total_statements": 20
     },
     "goforj.dev/notification/driver/discord": {
-      "covered_statements": 25,
-      "total_statements": 25
+      "covered_statements": 23,
+      "total_statements": 23
     },
     "goforj.dev/notification/driver/expo": {
-      "covered_statements": 31,
-      "total_statements": 31
+      "covered_statements": 29,
+      "total_statements": 29
     },
     "goforj.dev/notification/driver/fcm": {
-      "covered_statements": 28,
-      "total_statements": 28
+      "covered_statements": 25,
+      "total_statements": 25
     },
     "goforj.dev/notification/driver/feishu": {
       "covered_statements": 16,
@@ -53,12 +53,12 @@
       "total_statements": 17
     },
     "goforj.dev/notification/driver/googlechat": {
-      "covered_statements": 13,
-      "total_statements": 13
+      "covered_statements": 11,
+      "total_statements": 11
     },
     "goforj.dev/notification/driver/gotify": {
-      "covered_statements": 26,
-      "total_statements": 26
+      "covered_statements": 21,
+      "total_statements": 21
     },
     "goforj.dev/notification/driver/homeassistant": {
       "covered_statements": 17,
@@ -73,80 +73,80 @@
       "total_statements": 18
     },
     "goforj.dev/notification/driver/incidentio": {
-      "covered_statements": 24,
-      "total_statements": 24
+      "covered_statements": 22,
+      "total_statements": 22
     },
     "goforj.dev/notification/driver/join": {
-      "covered_statements": 21,
-      "total_statements": 21
+      "covered_statements": 19,
+      "total_statements": 19
     },
     "goforj.dev/notification/driver/jsm": {
-      "covered_statements": 70,
-      "total_statements": 70
+      "covered_statements": 66,
+      "total_statements": 66
     },
     "goforj.dev/notification/driver/line": {
-      "covered_statements": 21,
-      "total_statements": 21
+      "covered_statements": 19,
+      "total_statements": 19
     },
     "goforj.dev/notification/driver/log": {
       "covered_statements": 15,
       "total_statements": 15
     },
     "goforj.dev/notification/driver/mail": {
-      "covered_statements": 41,
-      "total_statements": 41
+      "covered_statements": 39,
+      "total_statements": 39
     },
     "goforj.dev/notification/driver/matrix": {
-      "covered_statements": 25,
-      "total_statements": 25
+      "covered_statements": 18,
+      "total_statements": 18
     },
     "goforj.dev/notification/driver/mattermost": {
       "covered_statements": 13,
       "total_statements": 13
     },
     "goforj.dev/notification/driver/nextcloudtalk": {
-      "covered_statements": 21,
-      "total_statements": 21
+      "covered_statements": 19,
+      "total_statements": 19
     },
     "goforj.dev/notification/driver/ntfy": {
-      "covered_statements": 34,
-      "total_statements": 34
+      "covered_statements": 32,
+      "total_statements": 32
     },
     "goforj.dev/notification/driver/onesignal": {
-      "covered_statements": 31,
-      "total_statements": 31
+      "covered_statements": 29,
+      "total_statements": 29
     },
     "goforj.dev/notification/driver/opsgenie": {
-      "covered_statements": 54,
-      "total_statements": 54
+      "covered_statements": 52,
+      "total_statements": 52
     },
     "goforj.dev/notification/driver/pagerduty": {
-      "covered_statements": 45,
-      "total_statements": 45
+      "covered_statements": 43,
+      "total_statements": 43
     },
     "goforj.dev/notification/driver/pagertree": {
       "covered_statements": 19,
       "total_statements": 19
     },
     "goforj.dev/notification/driver/plivo": {
-      "covered_statements": 20,
-      "total_statements": 20
-    },
-    "goforj.dev/notification/driver/pushbullet": {
-      "covered_statements": 22,
-      "total_statements": 22
-    },
-    "goforj.dev/notification/driver/pushover": {
-      "covered_statements": 25,
-      "total_statements": 25
-    },
-    "goforj.dev/notification/driver/rocketchat": {
       "covered_statements": 18,
       "total_statements": 18
     },
+    "goforj.dev/notification/driver/pushbullet": {
+      "covered_statements": 20,
+      "total_statements": 20
+    },
+    "goforj.dev/notification/driver/pushover": {
+      "covered_statements": 23,
+      "total_statements": 23
+    },
+    "goforj.dev/notification/driver/rocketchat": {
+      "covered_statements": 16,
+      "total_statements": 16
+    },
     "goforj.dev/notification/driver/signal": {
-      "covered_statements": 22,
-      "total_statements": 22
+      "covered_statements": 20,
+      "total_statements": 20
     },
     "goforj.dev/notification/driver/signl4": {
       "covered_statements": 16,
@@ -165,20 +165,20 @@
       "total_statements": 12
     },
     "goforj.dev/notification/driver/telegram": {
-      "covered_statements": 27,
-      "total_statements": 27
+      "covered_statements": 25,
+      "total_statements": 25
     },
     "goforj.dev/notification/driver/telnyx": {
-      "covered_statements": 22,
-      "total_statements": 22
+      "covered_statements": 20,
+      "total_statements": 20
     },
     "goforj.dev/notification/driver/twilio": {
-      "covered_statements": 34,
-      "total_statements": 34
+      "covered_statements": 32,
+      "total_statements": 32
     },
     "goforj.dev/notification/driver/vonage": {
-      "covered_statements": 45,
-      "total_statements": 45
+      "covered_statements": 43,
+      "total_statements": 43
     },
     "goforj.dev/notification/driver/waha": {
       "covered_statements": 12,
@@ -189,24 +189,24 @@
       "total_statements": 49
     },
     "goforj.dev/notification/driver/webpush": {
-      "covered_statements": 76,
-      "total_statements": 76
+      "covered_statements": 74,
+      "total_statements": 74
     },
     "goforj.dev/notification/driver/wecom": {
       "covered_statements": 10,
       "total_statements": 10
     },
     "goforj.dev/notification/driver/whapi": {
-      "covered_statements": 20,
-      "total_statements": 20
+      "covered_statements": 18,
+      "total_statements": 18
     },
     "goforj.dev/notification/driver/whatsapp": {
-      "covered_statements": 57,
-      "total_statements": 57
+      "covered_statements": 45,
+      "total_statements": 45
     },
     "goforj.dev/notification/driver/zulip": {
-      "covered_statements": 23,
-      "total_statements": 23
+      "covered_statements": 21,
+      "total_statements": 21
     },
     "goforj.dev/notification/internal/httptransport": {
       "covered_statements": 93,
@@ -217,21 +217,21 @@
       "total_statements": 149
     },
     "goforj.dev/notification/notificationfake": {
-      "covered_statements": 40,
-      "total_statements": 40
-    },
-    "goforj.dev/notification/notificationtest": {
       "covered_statements": 68,
       "total_statements": 68
+    },
+    "goforj.dev/notification/notificationtest": {
+      "covered_statements": 64,
+      "total_statements": 64
     }
   },
-  "toolchain": "go version go1.27.0 darwin/arm64",
-  "source_fingerprint": "808cb91b5ae0755f38f180fa3b8933be4441422790bc4e14743aa142e03fd3f9",
-  "unit_tests_passed": 388,
-  "covered_statements": 2239,
-  "total_statements": 2239,
-  "command_statements": 533,
-  "covered_command_statements": 465,
+  "toolchain": "go version go1.27.5 darwin/arm64",
+  "source_fingerprint": "566aa0ff3408c8812b44739fcbe13fb0de79623e8b31da5dba4683882c565cf2",
+  "unit_tests_passed": 391,
+  "covered_statements": 2174,
+  "total_statements": 2174,
+  "command_statements": 358,
+  "covered_command_statements": 290,
   "coverage_percent": 100,
   "modules": [
     ".",

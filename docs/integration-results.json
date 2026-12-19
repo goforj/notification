@@ -1,7 +1,7 @@
 {
-  "verified_at": "2026-12-10T22:03:07.241524Z",
-  "source_fingerprint": "808cb91b5ae0755f38f180fa3b8933be4441422790bc4e14743aa142e03fd3f9",
-  "toolchain": "go version go1.27.0 darwin/arm64",
+  "verified_at": "2026-12-19T04:33:35.03387Z",
+  "source_fingerprint": "566aa0ff3408c8812b44739fcbe13fb0de79623e8b31da5dba4683882c565cf2",
+  "toolchain": "go version go1.27.5 darwin/arm64",
   "passed_tests": [
     "TestGotify",
     "TestMatrix",
