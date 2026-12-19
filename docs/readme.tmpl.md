@@ -177,6 +177,10 @@ Application services depend on `notification.Sender`. The fake validates and cap
 
 {{snippet:fake}}
 
+Use `RespondNext` to fail just the first valid send. Both attempts count, including the failure. This [retry test](examples/fake/example_test.go) checks their order.
+
+{{snippet:fake-test}}
+
 ## Advanced dispatch
 
 Applications that need recipient lookup, preferences, localized templates, per-recipient fallback, or deduplication can use `NewDispatcher`. These capabilities are optional and keep their explicit delivery results. Use `Fallback` for ordered configured destinations; use `NewDispatcher` when fallback must follow application recipient policy. See [advanced dispatch](docs/advanced.md) for the complete runnable example and migration from the earlier API.

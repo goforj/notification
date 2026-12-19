@@ -173,7 +173,7 @@ Replace `quickstart` with another example directory. The programs use local fixt
 | Driver constructors | [notificationsns.New](#notificationsnsnew) · [apns.New](#apnsnew) · [apprise.New](#apprisenew) · [bark.New](#barknew) · [betterstack.New](#betterstacknew) · [clicksend.New](#clicksendnew) · [dingtalk.New](#dingtalknew) · [discord.New](#discordnew) · [expo.New](#exponew) · [feishu.New](#feishunew) · [fcm.New](#fcmnew) · [firehydrant.New](#firehydrantnew) · [goalert.New](#goalertnew) · [googlechat.New](#googlechatnew) · [gotify.New](#gotifynew) · [homeassistant.New](#homeassistantnew) · [ifttt.New](#iftttnew) · [ilert.New](#ilertnew) · [incidentio.New](#incidentionew) · [jsm.New](#jsmnew) · [join.New](#joinnew) · [line.New](#linenew) · [log.New](#lognew) · [notificationmail.New](#notificationmailnew) · [matrix.New](#matrixnew) · [mattermost.New](#mattermostnew) · [nextcloudtalk.New](#nextcloudtalknew) · [ntfy.New](#ntfynew) · [onesignal.New](#onesignalnew) · [opsgenie.New](#opsgenienew) · [pagerduty.New](#pagerdutynew) · [pagertree.New](#pagertreenew) · [plivo.New](#plivonew) · [pushbullet.New](#pushbulletnew) · [pushover.New](#pushovernew) · [rocketchat.New](#rocketchatnew) · [signal.New](#signalnew) · [signl4.New](#signl4new) · [slack.New](#slacknew) · [teams.New](#teamsnew) · [telegram.New](#telegramnew) · [telnyx.New](#telnyxnew) · [twilio.New](#twilionew) · [vonage.New](#vonagenew) · [waha.New](#wahanew) · [webpush.New](#webpushnew) · [webhook.New](#webhooknew) · [wecom.New](#wecomnew) · [whapi.New](#whapinew) · [whatsapp.New](#whatsappnew) · [zulip.New](#zulipnew) |
 | Incident lifecycle | [pagerduty.Driver.Trigger](#incident-lifecycle) · [pagerduty.Driver.Acknowledge](#incident-lifecycle) · [pagerduty.Driver.Resolve](#incident-lifecycle) |
 | Templates | [whatsapp.Driver.SendTemplate](#whatsapp-cloud) |
-| Testing | [notificationfake.New](#application-testing) · [Fake.Messages](#application-testing) |
+| Testing | [notificationfake.New](#application-testing) · [Fake.Messages](#application-testing) · [Fake.RespondNext](#application-testing) · [Fake.RequireCount](#application-testing) · [Fake.RequireRecorded](#application-testing) · [Fake.Attempts](#application-testing) |
 
 ## Webhook delivery
 
@@ -579,6 +579,29 @@ if err != nil {
 }
 fmt.Println("captured messages:", len(fake.Messages()))
 // captured messages: 1
+```
+
+Use `RespondNext` to fail just the first valid send. Both attempts count, including the failure. This [retry test](examples/fake/example_test.go) checks their order.
+
+```go
+fake := notificationfake.New()
+offline := errors.New("offline")
+fake.RespondNext(offline)
+message := notification.Message{Title: "Invoice", Body: "Your invoice is ready."}
+
+if err := fake.Send(t.Context(), message); !errors.Is(err, offline) {
+	t.Fatalf("first send = %v, want offline", err)
+}
+if err := fake.Send(t.Context(), message); err != nil {
+	t.Fatal(err)
+}
+
+fake.RequireCount(t, 2)
+fake.RequireRecorded(t, message)
+attempts := fake.Attempts()
+if !errors.Is(attempts[0].Err, offline) || attempts[1].Err != nil {
+	t.Fatal("expected one failure followed by a successful retry")
+}
 ```
 
 ## Advanced dispatch

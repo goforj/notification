@@ -29,6 +29,10 @@ var applicationAPI = []API{
 	{"whatsapp.Driver.SendTemplate", "driver/whatsapp", "Driver.SendTemplate", "whatsapp", "WhatsApp Cloud", "Templates"},
 	{"notificationfake.New", "notificationfake", "New", "fake", "Application testing", "Testing"},
 	{"Fake.Messages", "notificationfake", "Fake.Messages", "fake", "Application testing", "Testing"},
+	{"Fake.RespondNext", "notificationfake", "Fake.RespondNext", "fake-test", "Application testing", "Testing"},
+	{"Fake.RequireCount", "notificationfake", "Fake.RequireCount", "fake-test", "Application testing", "Testing"},
+	{"Fake.RequireRecorded", "notificationfake", "Fake.RequireRecorded", "fake-test", "Application testing", "Testing"},
+	{"Fake.Attempts", "notificationfake", "Fake.Attempts", "fake-test", "Application testing", "Testing"},
 }
 
 // Driver records provider-owned handling semantics and executed verification scope.
