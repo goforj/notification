@@ -345,3 +345,17 @@ func TestReleaseVersion(t *testing.T) {
 		t.Fatal("release version did not reach all generated surfaces")
 	}
 }
+
+// TestAssertionSnippet keeps example tests executable without printing artificial output.
+func TestAssertionSnippet(t *testing.T) {
+	const region = "// snippet:start\nfake.RequireCount(t, 2)\n// snippet:end"
+	if got, err := snippet(region, true); err != nil || got != "fake.RequireCount(t, 2)" {
+		t.Fatalf("assertion snippet = %q, %v", got, err)
+	}
+	if _, err := snippet("// snippet:start\nfake.Messages()\n// snippet:end", true); err == nil {
+		t.Fatal("accepted test without a check")
+	}
+	if _, err := Snippet(region); err == nil {
+		t.Fatal("accepted program without expected output")
+	}
+}

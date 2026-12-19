@@ -94,6 +94,11 @@ func Examples(root string) ([]Example, error) {
 	if len(paths) == 0 {
 		return nil, fmt.Errorf("missing runnable examples")
 	}
+	tests, err := filepath.Glob(filepath.Join(root, "examples", "*", "example_test.go"))
+	if err != nil {
+		return nil, err
+	}
+	paths = append(paths, tests...)
 	var examples []Example
 	for _, path := range paths {
 		data, err := os.ReadFile(path)
@@ -104,7 +109,8 @@ func Examples(root string) ([]Example, error) {
 		if err != nil {
 			return nil, err
 		}
-		code, err := Snippet(string(data))
+		isTest := filepath.Base(path) == "example_test.go"
+		code, err := snippet(string(data), isTest)
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", path, err)
 		}
@@ -121,13 +127,22 @@ func Examples(root string) ([]Example, error) {
 			}
 			return true
 		})
-		examples = append(examples, Example{filepath.Base(filepath.Dir(path)), code, calls})
+		name := filepath.Base(filepath.Dir(path))
+		if isTest {
+			name += "-test"
+		}
+		examples = append(examples, Example{name, code, calls})
 	}
 	return examples, nil
 }
 
 // Snippet extracts the tested region without maintaining another workflow implementation.
 func Snippet(source string) (string, error) {
+	return snippet(source, false)
+}
+
+// snippet accepts assertions in executable tests and requires sample output in programs.
+func snippet(source string, isTest bool) (string, error) {
 	const start = "// snippet:start"
 	const end = "// snippet:end"
 	if strings.Count(source, start) != 1 || strings.Count(source, end) != 1 {
@@ -135,7 +150,7 @@ func Snippet(source string) (string, error) {
 	}
 	_, region, _ := strings.Cut(source, start)
 	region, _, found := strings.Cut(region, end)
-	if !found || !strings.Contains(region, "fmt.Println(") {
+	if !found || (!isTest && !strings.Contains(region, "fmt.Println(")) {
 		return "", fmt.Errorf("snippet needs adjacent expected output")
 	}
 	lines := strings.Split(strings.Trim(region, "\n"), "\n")
@@ -154,7 +169,10 @@ func Snippet(source string) (string, error) {
 			output = true
 		}
 	}
-	if !output {
+	if isTest && !strings.Contains(region, "t.Fatal") && !strings.Contains(region, ".Require") {
+		return "", fmt.Errorf("test snippet needs an assertion")
+	}
+	if !isTest && !output {
 		return "", fmt.Errorf("snippet needs adjacent expected output")
 	}
 	for index, line := range lines {
