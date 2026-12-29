@@ -121,7 +121,13 @@ func (n *Dispatcher) Send(ctx context.Context, r Request) (Result, error) {
 	}
 	result := Result{RequestID: r.ID, Suppressed: len(e.plan.Suppressions), Deferred: len(e.plan.Deferrals)}
 	prior := map[string]DeliveryResult{}
-	for _, d := range e.result.Deliveries {
+	// A later fallback may already have satisfied this recipient. Inspect the
+	// entire previous attempt before retrying any earlier driver in the plan.
+	satisfied := map[RecipientRef]bool{}
+	for i, d := range e.result.Deliveries {
+		if (e.route.Policy == FirstSuccess || e.route.Policy == Any) && accepted(d.Outcome.Status) {
+			satisfied[e.plan.Deliveries[i].Recipient] = true
+		}
 		prior[d.Key] = d
 	}
 	won := map[RecipientRef]bool{}
@@ -131,7 +137,7 @@ func (n *Dispatcher) Send(ctx context.Context, r Request) (Result, error) {
 		key := identity(n.scope.Application, n.scope.Tenant, r.ID, d.Recipient.Type, d.Recipient.ID, r.Route, e.route.Revision, d.Channel, d.Driver, d.Endpoint.Identity)
 		delivery := DeliveryResult{Key: key, Channel: d.Channel, Driver: d.Driver, Outcome: Outcome{Status: Skipped}}
 		old, exists := prior[key]
-		if exists && old.Outcome.Status != Skipped && !canRetry(old) {
+		if exists && (satisfied[d.Recipient] || (old.Outcome.Status != Skipped && !canRetry(old))) {
 			delivery = old
 		} else if !(e.route.Policy == FirstSuccess && (won[d.Recipient] || blocked[d.Recipient])) {
 			if err := ctx.Err(); err != nil {
@@ -152,7 +158,7 @@ func (n *Dispatcher) Send(ctx context.Context, r Request) (Result, error) {
 		if delivery.Outcome.Status == Unknown {
 			blocked[d.Recipient] = true
 		}
-		if canRetry(delivery) {
+		if !satisfied[d.Recipient] && canRetry(delivery) {
 			retry = true
 			if !e.route.ContinueOnRetryable {
 				blocked[d.Recipient] = true
