@@ -380,3 +380,44 @@ func TestConflictingFailureEvidence(t *testing.T) {
 		}
 	}
 }
+
+// TestPartialRetryKeepsSuccessfulFallback checks that a pending recipient cannot
+// cause a second notification to someone already reached through a fallback.
+func TestPartialRetryKeepsSuccessfulFallback(t *testing.T) {
+	for _, policy := range []Policy{FirstSuccess, Any, AllRequired} {
+		t.Run(string(policy), func(t *testing.T) {
+			r := request()
+			r.Recipients = append(r.Recipients, RecipientRef{Type: "user", ID: "two"})
+			primary, pending := 0, 0
+			failOnce := func(calls *int) DriverFunc[TextPayload] {
+				return func(context.Context, Delivery[TextPayload]) (Outcome, error) {
+					*calls++
+					if *calls == 1 {
+						return Outcome{Status: Failed}, ErrRetryable
+					}
+					return Outcome{Status: Accepted}, nil
+				}
+			}
+			n := setup(t, policy, Plan{Deliveries: []PlannedDelivery{
+				delivery(r.Recipients[0], "primary"), delivery(r.Recipients[0], "backup"), delivery(r.Recipients[1], "pending"),
+			}}, map[string]DriverFunc[TextPayload]{"primary": failOnce(&primary), "backup": success, "pending": failOnce(&pending)}, WithJournal(NewMemoryJournal()))
+			route := n.routes[r.Route]
+			route.ContinueOnRetryable = true
+			n.routes[r.Route] = route
+			if _, err := n.Send(nil, r); !errors.Is(err, ErrRetryable) {
+				t.Fatalf("first send: %v", err)
+			}
+			result, err := n.Send(nil, r)
+			if err != nil || !result.Succeeded || pending != 2 {
+				t.Fatalf("retry: %+v, %v, pending calls=%d", result, err, pending)
+			}
+			want := 1
+			if policy == AllRequired {
+				want = 2
+			}
+			if primary != want {
+				t.Fatalf("primary calls=%d, want %d", primary, want)
+			}
+		})
+	}
+}
